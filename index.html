@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hành Trình Chinh Phục Đảo Tri Thức Số – Tin Học 7 (Sơn Trung)</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      --card-bg: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --border: #1e293b;
+      --shadow-sticker: 4px 4px 0px #1e293b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--bg-grad);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .top-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 18px;
+      border-bottom: 4px solid #f59e0b;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+    }
+    .top-banner .brand {
+      font-weight: bold;
+      color: #fde047;
+      letter-spacing: 0.3px;
+    }
+    .top-banner .school {
+      color: #bae6fd;
+    }
+    .sticker-card {
+      background: var(--card-bg);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sticker);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 11px 20px;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px var(--border);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary { background: #38bdf8; color: #0f172a; }
+    .btn-success { background: #4ade80; color: #0f172a; }
+    .btn-warning { background: #facc15; color: #0f172a; }
+    .btn-danger { background: #f87171; color: #0f172a; }
+    .btn-purple { background: #c4b5fd; color: #0f172a; }
+    .btn-light { background: #f1f5f9; color: #0f172a; }
+    .btn-sm { font-size: 17px; padding: 7px 14px; border-width: 2px; box-shadow: 2px 2px 0px var(--border); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #fef08a;
+    }
+    .badge-mcq { background: #bae6fd; }
+    .badge-essay { background: #fde68a; }
+    .badge-know { background: #dcfce7; }
+    .badge-understand { background: #e0e7ff; }
+    .badge-apply { background: #ffe4e6; }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Hero / Home */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      body { font-size: 18px; }
+    }
+    .hero-title {
+      font-size: 32px;
+      line-height: 1.25;
+      margin: 8px 0 12px;
+      color: #0369a1;
+      text-shadow: 1px 1px 0 #bae6fd;
+    }
+    .story-box {
+      background: #f0f9ff;
+      border: 2px dashed #0284c7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Character Grid */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .char-card {
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .char-card:hover { background: #e0f2fe; }
+    .char-card.selected {
+      background: #fef08a;
+      box-shadow: 4px 4px 0 var(--border);
+      transform: translateY(-2px);
+    }
+    .char-avatar {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* HUD Bar */
+    .hud-bar {
+      background: #ffffff;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 var(--border);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-pill {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .xp-bar-wrap {
+      width: 120px;
+      height: 12px;
+      background: #e2e8f0;
+      border: 2px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      background: #22c55e;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    /* Station Map */
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .station-card {
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .station-card.locked {
+      background: #e2e8f0;
+      opacity: 0.85;
+    }
+    .station-card.completed {
+      background: #f0fdf4;
+      border-color: #15803d;
+    }
+
+    /* Question UI */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 20px;
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.12s;
+    }
+    .option-btn:hover:not(:disabled) { background: #e0f2fe; }
+    .option-btn.selected { background: #fef08a; box-shadow: 3px 3px 0 var(--border); }
+    .option-btn.correct { background: #bbf7d0; border-color: #15803d; }
+    .option-btn.wrong { background: #fecaca; border-color: #b91c1c; }
+    .option-btn.eliminated { opacity: 0.35; text-decoration: line-through; pointer-events: none; }
+
+    /* Interactive Essay Widgets */
+    .essay-box {
+      background: #fffbeb;
+      border: 2px solid #d97706;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .classify-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .group-choice-btn {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 17px;
+      padding: 6px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f1f5f9;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .group-choice-btn.active {
+      background: #38bdf8;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+    .match-card {
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .match-card.active { background: #fef08a; border-width: 3px; }
+    .match-card.paired { background: #dbeafe; }
+    .order-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 19px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .textarea-field { min-height: 78px; resize: vertical; }
+
+    /* Pedagogical Feedback */
+    .feedback-panel {
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .feedback-panel.ok { background: #f0fdf4; border-color: #15803d; }
+    .feedback-panel.err { background: #fef2f2; border-color: #b91c1c; }
+    .feedback-row { margin-bottom: 8px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--border);
+      max-width: 760px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* Teacher Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0369a1;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 8px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 17px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e0f2fe;
+      font-weight: bold;
+    }
+    .bar-track {
+      width: 100%;
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid #94a3b8;
+    }
+    .bar-fill {
+      height: 100%;
+      background: #ef4444;
+      transition: width 0.3s;
+    }
+    .bar-fill.green { background: #22c55e; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; font-size: 14px; }
+      .sticker-card { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-banner no-print">
+  <div class="brand">🎮 TRÒ CHƠI HỌC TẬP TƯƠNG TÁC – SƠN TRUNG | TIN HỌC 7 (ÔN TẬP CUỐI HKI)</div>
+  <div class="school">GV: Võ Thị Thanh • Trường TH&amp;THCS Sơn Trung</div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== 1. TRANG CHỦ ==================== -->
+  <div id="screen-home" class="screen active">
+    <div class="sticker-card">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">📚 Sách Kết nối tri thức với cuộc sống • Tin học 7</span>
+          <h1 class="hero-title">HÀNH TRÌNH CHINH PHỤC ĐẢO TRI THỨC SỐ</h1>
+          <div class="story-box">
+            <strong>🗺️ Cốt truyện nhiệm vụ:</strong> Quần đảo Tri Thức Số đang bị bao phủ bởi những đám mây dữ liệu hỗn loạn trước kì thi Cuối Học kì I! Em hãy hóa thân thành một trong 10 Nhà Thám Hiểm Công Nghệ của Trường TH&amp;THCS Sơn Trung, vượt qua <strong>4 Hòn Đảo Thử Thách</strong> với trọn bộ <strong>60 nhiệm vụ (40 câu Trắc nghiệm + 20 câu Tự luận tương tác)</strong> để khôi phục Ngọn Hải Đăng Tri Thức.
+          </div>
+          <p><strong>🎯 Mục tiêu hành trình:</strong> Hệ thống hóa kiến thức 4 chủ đề Học kì I (Thiết bị vào/ra &amp; Hệ điều hành; Tổ chức lưu trữ dữ liệu; Văn hóa &amp; An toàn số; Bảng tính điện tử), rèn kĩ năng viết công thức, xử lí tình huống an toàn mạng và tự củng cố lỗi sai.</p>
+          <div class="home-actions">
+            <button class="btn btn-success" onclick="goProfile()">🚀 BẮT ĐẦU HÀNH TRÌNH</button>
+            <button id="btn-continue-home" class="btn btn-warning" style="display:none;" onclick="continueSavedGame()">▶️ CHƠI TIẾP</button>
+            <button class="btn btn-primary" onclick="openModal('modal-guide')">📖 HƯỚNG DẪN CÁCH CHƠI</button>
+            <button class="btn btn-purple" onclick="openVaultScreen()">🧠 KHO ÔN TẬP (<span id="home-vault-count">0</span>)</button>
+            <button class="btn btn-light" onclick="openTeacherAuth()">📊 THỐNG KÊ GIÁO VIÊN</button>
+          </div>
+          <div id="sync-banner-home" style="margin-top:12px; font-size:16px; color:#334155;"></div>
+        </div>
+        <div style="text-align:center;">
+          <!-- Biểu tượng chủ đề SVG Sticker -->
+          <svg viewBox="0 0 260 240" width="240" height="220" aria-label="Đảo Tri Thức Số">
+            <circle cx="130" cy="120" r="105" fill="#bae6fd" stroke="#0f172a" stroke-width="4"/>
+            <ellipse cx="130" cy="182" rx="88" ry="26" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
+            <path d="M70 175 Q130 115 190 175 Z" fill="#4ade80" stroke="#0f172a" stroke-width="4"/>
+            <rect x="114" y="72" width="32" height="68" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+            <polygon points="108,72 130,44 152,72" fill="#f97316" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="130" cy="60" r="7" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>
+            <rect x="74" y="92" width="44" height="32" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+            <text x="96" y="113" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">TIN 7</text>
+            <rect x="144" y="102" width="46" height="30" rx="6" fill="#c4b5fd" stroke="#0f172a" stroke-width="3"/>
+            <text x="167" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">=SUM()</text>
+          </svg>
+          <div style="font-size:17px; font-weight:bold; color:#0f172a;">4 Trạm • 40 Trắc nghiệm • 20 Tự luận</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HỒ SƠ NGƯỜI CHƠI ==================== -->
+  <div id="screen-profile" class="screen">
+    <div class="sticker-card">
+      <h2>🧑‍🎓 THIẾT LẬP HỒ SƠ NHÀ THÁM HIỂM</h2>
+      <p style="color:#475569;">Nhập đầy đủ thông tin cá nhân và chọn 1 trong 10 nhân vật đồng hành (các nhân vật có điểm số và quyền lợi công bằng như nhau).</p>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:14px;">
+        <div>
+          <label><strong>Họ và tên học sinh (*):</strong></label>
+          <input id="inp-name" class="input-field" type="text" placeholder="Ví dụ: Đinh Văn An" />
+        </div>
+        <div>
+          <label><strong>Lớp (*):</strong></label>
+          <select id="inp-class" class="select-field" onchange="toggleCustomClass()">
+            <option value="">-- Chọn lớp --</option>
+            <option value="7A">Lớp 7A</option>
+            <option value="7B">Lớp 7B</option>
+            <option value="7C">Lớp 7C</option>
+            <option value="7D">Lớp 7D</option>
+            <option value="OTHER">Lớp khác (tự nhập)...</option>
+          </select>
+          <input id="inp-class-custom" class="input-field" type="text" placeholder="Nhập tên lớp..." style="display:none;" />
+        </div>
+        <div>
+          <label><strong>Mã học sinh (nếu có):</strong></label>
+          <input id="inp-code" class="input-field" type="text" placeholder="Ví dụ: HS7A01" />
+        </div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <strong>Chọn nhân vật của em (*):</strong>
+        <div id="character-list" class="char-grid"></div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px;">
+        <button class="btn btn-success" onclick="confirmProfile()">✅ XÁC NHẬN &amp; VÀO BẢN ĐỒ</button>
+        <button class="btn btn-light" onclick="showScreen('screen-home')">⬅️ QUAY LẠI TRANG CHỦ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. THANH HUD CHUNG ==================== -->
+  <div id="global-hud" class="hud-bar no-print" style="display:none;">
+    <div class="hud-stats">
+      <div id="hud-avatar" style="width:42px; height:42px;"></div>
+      <div>
+        <strong id="hud-name">Học sinh</strong> (<span id="hud-class">7A</span>)<br/>
+        <span style="font-size:16px; color:#0369a1; font-weight:bold;" id="hud-title">Tập sự tri thức</span>
+      </div>
+      <div class="stat-pill" title="Tim sinh mạng">❤️ <span id="hud-hearts">5</span>/5</div>
+      <div class="stat-pill" title="Vàng tích lũy">🪙 <span id="hud-gold">0</span></div>
+      <div class="stat-pill" title="Tổng sao đạt được">⭐ <span id="hud-stars">0</span>/12</div>
+      <div class="stat-pill" title="Cấp độ kinh nghiệm">
+        ⚡ Lv.<span id="hud-level">1</span>
+        <span class="xp-bar-wrap"><span id="hud-xp-fill" class="xp-bar-fill"></span></span>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <button class="btn btn-warning btn-sm" onclick="openShop()">🎒 Cửa hàng</button>
+      <button class="btn btn-purple btn-sm" onclick="openVaultScreen()">🧠 Kho ôn tập (<span id="hud-vault-count">0</span>)</button>
+      <button class="btn btn-light btn-sm" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh</button>
+      <button class="btn btn-light btn-sm" onclick="showScreen('screen-home')">🏠 Trang chủ</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. BẢN ĐỒ HÀNH TRÌNH ==================== -->
+  <div id="screen-map" class="screen">
+    <div class="sticker-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">🗺️ BẢN ĐỒ 4 HÒN ĐẢO TRI THỨC TIN HỌC 7</h2>
+          <p style="margin:4px 0 0; color:#475569;">Hoàn thành tối thiểu <strong>60% số câu đúng</strong> mỗi trạm để mở khóa trạm kế tiếp. Mỗi trạm gồm cả câu hỏi <strong>Trắc nghiệm</strong> và <strong>Tự luận tương tác</strong>.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="syncNow(true)">☁️ Đồng bộ kết quả</button>
+          <button class="btn btn-success btn-sm" onclick="openSummaryScreen()">🏆 Xem Tổng Kết</button>
+        </div>
+      </div>
+      <div id="sync-status-map" style="font-size:16px; margin-bottom:12px; color:#0369a1;"></div>
+      <div id="station-list" class="station-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MÀN HÌNH LÀM BÀI THỬ THÁCH ==================== -->
+  <div id="screen-quiz" class="screen">
+    <div class="sticker-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid #cbd5e1; padding-bottom:10px; margin-bottom:14px;">
+        <div>
+          <strong id="quiz-station-title" style="color:#0369a1;">Trạm 1</strong>
+          <div style="font-size:17px; color:#475569;">Câu <span id="quiz-idx">1</span> / <span id="quiz-total">13</span> • <span id="quiz-topic">Chủ đề</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span id="quiz-type-badge" class="badge badge-mcq">Trắc nghiệm</span>
+          <span id="quiz-level-badge" class="badge badge-know">Biết</span>
+          <button class="btn btn-light btn-sm" onclick="backToMap()">🗺️ Về Bản Đồ</button>
+        </div>
+      </div>
+
+      <!-- Thanh trợ giúp nhanh trong câu hỏi -->
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; background:#f8fafc; padding:8px 12px; border-radius:12px; border:2px solid #cbd5e1;">
+        <span style="font-size:17px; font-weight:bold;">Vật phẩm hỗ trợ:</span>
+        <button id="use-hint-btn" class="btn btn-warning btn-sm" onclick="useItem('hint')">📜 Cuộn gợi ý (<span id="inv-hint">0</span>)</button>
+        <button id="use-fifty-btn" class="btn btn-primary btn-sm" onclick="useItem('fifty')">✂️ Kéo 50:50 (<span id="inv-fifty">0</span>)</button>
+        <button id="use-skip-btn" class="btn btn-purple btn-sm" onclick="useItem('skip')">👟 Giày bỏ qua (<span id="inv-skip">0</span>)</button>
+      </div>
+
+      <div id="hint-display" style="display:none; background:#fef9c3; border:2px solid #ca8a04; border-radius:12px; padding:10px 14px; margin-bottom:12px;"></div>
+
+      <div id="question-prompt" style="font-size:21px; font-weight:bold; margin-bottom:14px;"></div>
+      <div id="question-body"></div>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px;">
+        <button id="btn-submit-answer" class="btn btn-success" onclick="submitCurrentAnswer()">✔️ XÁC NHẬN ĐÁP ÁN</button>
+        <button id="btn-next-question" class="btn btn-primary" style="display:none;" onclick="nextQuestion()">➡️ CÂU TIẾP THEO</button>
+      </div>
+
+      <div id="feedback-area"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. KHO ÔN TẬP CÁ NHÂN ==================== -->
+  <div id="screen-vault" class="screen">
+    <div class="sticker-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0;">🧠 KHO ÔN TẬP CÁ NHÂN &amp; HỒI TIM SINH MẠNG</h2>
+          <p style="margin:4px 0 0; color:#475569;">Tự động lưu mọi câu trắc nghiệm và tự luận em làm sai hoặc bỏ qua. Sửa đúng mỗi câu được hồi <strong>+1 ❤️ tim</strong> (tối đa 5 tim).</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="returnFromVault()">🗺️ Quay lại hành trình</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:14px;">
+        <select id="vault-filter-station" class="select-field" onchange="renderVault()">
+          <option value="all">Tất cả các trạm</option>
+          <option value="1">Trạm 1: Phần cứng &amp; HĐH</option>
+          <option value="2">Trạm 2: Lưu trữ dữ liệu</option>
+          <option value="3">Trạm 3: Văn hóa &amp; An toàn số</option>
+          <option value="4">Trạm 4: Bảng tính điện tử</option>
+        </select>
+        <select id="vault-filter-type" class="select-field" onchange="renderVault()">
+          <option value="all">Tất cả dạng câu hỏi</option>
+          <option value="mcq">Chỉ Trắc nghiệm</option>
+          <option value="essay">Chỉ Tự luận</option>
+        </select>
+        <select id="vault-filter-level" class="select-field" onchange="renderVault()">
+          <option value="all">Tất cả mức độ</option>
+          <option value="Biết">Mức độ: Biết</option>
+          <option value="Hiểu">Mức độ: Hiểu</option>
+          <option value="Vận dụng">Mức độ: Vận dụng</option>
+        </select>
+      </div>
+
+      <div id="vault-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. TRANG TỔNG KẾT HỌC SINH ==================== -->
+  <div id="screen-summary" class="screen">
+    <div class="sticker-card">
+      <h2 style="text-align:center; color:#0369a1; margin-top:0;">🏆 BẢNG TỔNG KẾT HÀNH TRÌNH CHINH PHỤC TIN HỌC 7</h2>
+      <div id="summary-content"></div>
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+        <button class="btn btn-primary" onclick="openReviewAllModal()">📋 XEM LẠI KẾT QUẢ CHI TIẾT</button>
+        <button class="btn btn-purple" onclick="openVaultScreen()">🧠 VÀO KHO ÔN TẬP</button>
+        <button class="btn btn-warning" onclick="restartNewGame()">🔄 CHƠI LẠI TỪ ĐẦU</button>
+        <button class="btn btn-light" onclick="showScreen('screen-home')">🏠 QUAY VỀ TRANG CHỦ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. TRANG QUẢN LÝ & THỐNG KÊ GIÁO VIÊN ==================== -->
+  <div id="screen-teacher" class="screen">
+    <div class="sticker-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:3px solid var(--border); padding-bottom:12px; margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0; color:#0369a1;">📊 TRANG QUẢN LÝ VÀ THỐNG KÊ GIÁO VIÊN</h2>
+          <div style="font-size:17px; margin-top:4px;">
+            <strong>Giáo viên:</strong> Võ Thị Thanh &nbsp;|&nbsp; <strong>Đơn vị:</strong> Trường TH&amp;THCS Sơn Trung &nbsp;|&nbsp; <strong>Học phần:</strong> Tin học 7 (HKI)
+          </div>
+        </div>
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="fetchTeacherStats()">🔄 Tải dữ liệu Google Sheets</button>
+          <button class="btn btn-warning btn-sm" onclick="openModal('modal-teacher-config')">⚙️ Cấu hình Link &amp; PIN</button>
+          <button class="btn btn-light btn-sm" onclick="showScreen('screen-home')">🏠 Thoát</button>
+        </div>
+      </div>
+
+      <div id="teacher-sync-msg" style="font-size:16px; margin-bottom:12px; color:#0369a1;"></div>
+
+      <!-- KPI Tổng quan -->
+      <div id="teacher-kpis" class="kpi-grid"></div>
+
+      <!-- Thống kê theo lớp -->
+      <div class="sticker-card" style="background:#f8fafc; padding:14px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">🏫 Tình hình tham gia theo lớp</h3>
+          <button class="btn btn-light btn-sm no-print" onclick="openModal('modal-class-size')">✏️ Cấu hình sĩ số lớp</button>
+        </div>
+        <div id="teacher-class-stats"></div>
+      </div>
+
+      <!-- 6 Tab Phân tích chuyên sâu -->
+      <div class="tab-bar no-print">
+        <button class="tab-btn active" onclick="switchTeacherTab(1, this)">Tab 1: Dạng bài sai nhiều nhất</button>
+        <button class="tab-btn" onclick="switchTeacherTab(2, this)">Tab 2: Bảng xếp hạng</button>
+        <button class="tab-btn" onclick="switchTeacherTab(3, this)">Tab 3: Kiến thức yếu từng em</button>
+        <button class="tab-btn" onclick="switchTeacherTab(4, this)">Tab 4: Biểu đồ tỷ lệ sai</button>
+        <button class="tab-btn" onclick="switchTeacherTab(5, this)">Tab 5: Phân tích từng câu hỏi</button>
+        <button class="tab-btn" onclick="switchTeacherTab(6, this)">Tab 6: Tổng hợp &amp; Xuất báo cáo</button>
+      </div>
+
+      <div id="teacher-tab-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== CÁC MODAL HỖ TRỢ ==================== -->
+<!-- Modal Hướng dẫn -->
+<div id="modal-guide" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>📖 HƯỚNG DẪN THAM GIA HÀNH TRÌNH TIN HỌC 7</h3>
+    <ul>
+      <li><strong>Bước 1 – Tạo nhân vật:</strong> Nhập Họ tên, chọn Lớp (7A, 7B, 7C, 7D...) và chọn 1 trong 10 nhân vật yêu thích.</li>
+      <li><strong>Bước 2 – Chinh phục 4 Trạm kiến thức:</strong> Gồm trọn bộ <strong>60 thử thách</strong> (40 câu Trắc nghiệm 4 lựa chọn + 20 câu Tự luận tương tác như viết công thức Excel, ghép đôi, phân loại, sắp xếp quy trình và giải thích tình huống).</li>
+      <li><strong>Bước 3 – Mở khóa trạm:</strong> Trả lời đúng tối thiểu <strong>60% số câu</strong> ở mỗi trạm để mở khóa hòn đảo tiếp theo.</li>
+      <li><strong>Bước 4 – Tim, Vàng &amp; Vật phẩm:</strong> Em có <strong>5 ❤️ tim</strong>. Trả lời đúng nhận <strong>+10 🪙 vàng</strong> và <strong>+20 XP</strong>; trả lời sai mất 1 tim và câu hỏi tự động lưu vào <strong>Kho ôn tập</strong>. Dùng vàng mua Cuộn gợi ý, Kéo 50:50, Giày bỏ qua hoặc Bình hồi máu trong Cửa hàng.</li>
+      <li><strong>Bước 5 – Hồi tim từ Kho ôn tập:</strong> Nếu hết tim, em vào Kho ôn tập sửa lại câu sai; mỗi câu sửa đúng sẽ hồi ngay <strong>+1 ❤️ tim</strong>!</li>
+    </ul>
+    <button class="btn btn-primary" onclick="closeModal('modal-guide')">Đã hiểu, sẵn sàng chơi!</button>
+  </div>
+</div>
+
+<!-- Modal Cửa hàng -->
+<div id="modal-shop" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">🎒 CỬA HÀNG VẬT PHẨM HỖ TRỢ</h3>
+      <span class="stat-pill">🪙 Vàng hiện có: <span id="shop-gold">0</span></span>
+    </div>
+    <p style="font-size:17px; color:#475569;">Vật phẩm giúp em vượt qua các thử thách khó (không làm lộ trực tiếp đáp án).</p>
+    <div id="shop-items-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;"></div>
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn btn-light" onclick="closeModal('modal-shop')">Đóng cửa hàng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Xác thực Giáo viên -->
+<div id="modal-auth" class="modal-backdrop">
+  <div class="modal-box" style="max-width:460px;">
+    <h3>🔐 XÁC THỰC QUYỀN TRUY CẬP GIÁO VIÊN</h3>
+    <p style="font-size:17px;">Trang thống kê dành riêng cho <strong>Cô Võ Thị Thanh – Trường TH&amp;THCS Sơn Trung</strong>. Vui lòng nhập mã PIN quản trị:</p>
+    <input id="inp-teacher-pin" class="input-field" type="password" placeholder="Nhập mã PIN giáo viên..." onkeyup="if(event.key==='Enter') verifyTeacherPin()" />
+    <div id="auth-error" style="color:#dc2626; font-size:16px; margin-bottom:10px;"></div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-primary" onclick="verifyTeacherPin()">🔓 Đăng nhập</button>
+      <button class="btn btn-light" onclick="closeModal('modal-auth')">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cấu hình Web App & Đổi PIN -->
+<div id="modal-teacher-config" class="modal-backdrop">
+  <div class="modal-box">
+    <h3>⚙️ CẤU HÌNH ĐỒNG BỘ GOOGLE APPS SCRIPT &amp; MÃ PIN</h3>
+    <label><strong>Đường dẫn Web App Google Apps Script (/exec):</strong></label>
+    <input id="cfg-webapp-url" class="input-field" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+    <p style="font-size:16px; color:#475569; margin-top:-6px;">Hệ thống tự động gắn tham số <code>khoi: "Tin7"</code> để lưu riêng sang các sheet <code>Tin7_...</code> trên cùng file Google Sheets của cô.</p>
+    <hr/>
+    <label><strong>Đổi mã PIN đăng nhập giáo viên (để trống nếu giữ nguyên):</strong></label>
+    <input id="cfg-new-pin" class="input-field" type="password" placeholder="Nhập mã PIN mới..." />
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-success" onclick="saveTeacherConfig()">💾 Lưu cấu hình</button>
+      <button class="btn btn-light" onclick="closeModal('modal-teacher-config')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cấu hình Sĩ số lớp -->
+<div id="modal-class-size" class="modal-backdrop">
+  <div class="modal-box" style="max-width:500px;">
+    <h3>🏫 CẤU HÌNH SĨ SỐ TỪNG LỚP</h3>
+    <div id="class-size-inputs"></div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-success" onclick="saveClassSizes()">💾 Lưu sĩ số</button>
+      <button class="btn btn-light" onclick="closeModal('modal-class-size')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Chi tiết học sinh / Xem lại kết quả -->
+<div id="modal-detail" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 id="modal-detail-title" style="margin:0;">Chi tiết bài làm</h3>
+      <button class="btn btn-light btn-sm" onclick="closeModal('modal-detail')">✖ Đóng</button>
+    </div>
+    <div id="modal-detail-body" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// CẤU HÌNH KẾT NỐI GOOGLE APPS SCRIPT (DÙNG CHUNG FILE SHEETS VỚI TIN 8)
+// Cô dán đường link /exec của Apps Script vào giữa cặp dấu nháy kép bên dưới:
+// ============================================================================
+const DEFAULT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwLJRkC0HO1PReyyZ6opNx3nkdFDCqhtcBABlr3qXvQRkE6j-8jlsEzHFLhVLfhpM6W/exec";
+const KHOI_HOC = "Tin7";
+const GAME_ID = "TIN7_ONTAP_HK1_SONTRUNG";
+const STORAGE_KEY = "SONTRUNG_TIN7_HK1_STATE_V1";
+const ALL_RECORDS_KEY = "SONTRUNG_TIN7_HK1_LOCAL_RECORDS_V1";
+const CONFIG_KEY = "SONTRUNG_TIN7_HK1_CONFIG_V1";
+const DEFAULT_PIN_HASH = "05e8ac0e";
+
+const QUESTIONS = [{"id": "TN01", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Thiết bị nào sau đây thuộc nhóm thiết bị vào của máy tính?", "options": ["Bàn phím, chuột, micro, máy quét.", "Màn hình, loa, máy in, máy chiếu.", "Màn hình, chuột, loa, máy quét.", "Bàn phím, máy in, tai nghe, loa."], "answer": 0, "explanation": "Bàn phím, chuột, micro và máy quét đều có chức năng tiếp nhận thông tin, dữ liệu từ bên ngoài đưa vào máy tính xử lí.", "keyPoint": "Thiết bị vào đưa thông tin từ thế giới bên ngoài vào máy tính; thiết bị ra đưa thông tin từ máy tính ra cho con người.", "commonMistake": "Nhầm lẫn máy quét (scanner - thiết bị vào) với máy in (printer - thiết bị ra).", "remedy": "Ghi nhớ hướng đi của dữ liệu: Đi VÀO máy tính (gõ phím, bấm chuột, nói vào micro, quét ảnh) là thiết bị vào."}, {"id": "TN02", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Thiết bị nào sau đây thuộc nhóm thiết bị ra của máy tính?", "options": ["Chuột quang và máy quét ảnh.", "Bàn phím và micro thu âm.", "Màn hình và máy in văn bản.", "Webcam và bút cảm ứng."], "answer": 2, "explanation": "Màn hình hiển thị hình ảnh/văn bản và máy in xuất nội dung ra giấy cho con người nhận biết nên là thiết bị ra.", "keyPoint": "Các thiết bị ra phổ biến gồm: màn hình, máy in, loa, tai nghe, máy chiếu.", "commonMistake": "Nhầm webcam (thu hình ảnh đưa vào máy) là thiết bị ra.", "remedy": "Phân biệt rõ: Màn hình xuất hình ảnh ra mắt người xem (thiết bị ra), còn webcam thu hình ảnh từ ngoài vào máy (thiết bị vào)."}, {"id": "TN03", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Thiết bị nào sau đây vừa là thiết bị vào vừa là thiết bị ra?", "options": ["Máy in laser đa năng chỉ in.", "Màn hình cảm ứng điện thoại.", "Bàn phím cơ kết nối có dây.", "Máy chiếu gắn trần lớp học."], "answer": 1, "explanation": "Màn hình cảm ứng vừa hiển thị thông tin ra cho người dùng xem (thiết bị ra), vừa nhận thao tác chạm để đưa lệnh vào máy (thiết bị vào).", "keyPoint": "Màn hình cảm ứng và tai nghe có kèm micro là ví dụ điển hình của thiết bị đảm nhiệm cả hai chức năng vào và ra.", "commonMistake": "Chọn máy chiếu vì nghĩ máy chiếu kết nối với máy tính nên có hai chiều.", "remedy": "Kiểm tra xem thiết bị có nhận lệnh/dữ liệu từ người dùng đưa ngược lại vào máy tính hay không."}, {"id": "TN04", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Phần mềm nào sau đây là hệ điều hành phổ biến trên máy tính cá nhân?", "options": ["Microsoft Word.", "Google Chrome.", "Scratch Desktop.", "Microsoft Windows."], "answer": 3, "explanation": "Microsoft Windows là hệ điều hành; còn Microsoft Word, Google Chrome và Scratch Desktop đều là phần mềm ứng dụng.", "keyPoint": "Hệ điều hành phổ biến trên máy tính cá nhân gồm Windows, macOS, Linux; trên điện thoại gồm Android, iOS.", "commonMistake": "Nhầm Microsoft Word (phần mềm soạn thảo văn bản) với hệ điều hành Windows vì đều của hãng Microsoft.", "remedy": "Phân biệt tên hãng sản xuất (Microsoft) với loại phần mềm: Windows là hệ điều hành, Word/Excel/PowerPoint là phần mềm ứng dụng."}, {"id": "TN05", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Nhóm phần mềm nào sau đây là phần mềm ứng dụng?", "options": ["Microsoft Excel, PowerPoint, Paint.", "Windows 11, macOS, Linux Ubuntu.", "Android, iOS, Windows 10.", "Linux, Windows, Microsoft Word."], "answer": 0, "explanation": "Excel (bảng tính), PowerPoint (trình chiếu) và Paint (vẽ hình) đều là phần mềm ứng dụng phục vụ công việc cụ thể của người dùng.", "keyPoint": "Phần mềm ứng dụng giúp người dùng thực hiện các công việc cụ thể như soạn thảo, tính toán, vẽ, duyệt web, học tập.", "commonMistake": "Chọn nhầm phương án có lẫn hệ điều hành như Linux hoặc Android.", "remedy": "Loại trừ ngay các phương án chứa tên hệ điều hành (Windows, macOS, Linux, Android, iOS)."}, {"id": "TN17", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Khi bạn cắm giắc tai nghe có kèm micro vào đúng cổng trên máy tính để học trực tuyến, thiết bị này thực hiện chức năng nào?", "options": ["Chỉ đóng vai trò là thiết bị vào để ghi âm giọng nói.", "Vừa đưa tín hiệu âm thanh vào vừa phát âm thanh ra ngoài.", "Chỉ đóng vai trò là thiết bị ra để nghe bài giảng từ loa.", "Đóng vai trò là bộ nhớ ngoài lưu trữ toàn bộ bài giảng."], "answer": 1, "explanation": "Bộ phận micro thu giọng nói đưa vào máy tính (thiết bị vào), còn bộ phận tai nghe phát âm thanh bài giảng ra tai người học (thiết bị ra).", "keyPoint": "Tai nghe kèm micro kết hợp cả thiết bị vào (micro) và thiết bị ra (loa tai nghe).", "commonMistake": "Chỉ chú ý đến chức năng nghe của tai nghe mà quên mất bộ phận micro đi kèm.", "remedy": "Đọc kĩ cụm từ 'tai nghe có kèm micro' để xác định đủ cả hai chức năng thu và phát âm thanh."}, {"id": "TN18", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Thao tác nào sau đây đúng quy tắc an toàn khi sử dụng máy tính và thiết bị ngoại vi?", "options": ["Rút thẳng dây nguồn máy tính để bàn ngay khi đang mở nhiều tệp.", "Dùng khăn ướt lau trực tiếp lên bàn phím khi máy đang hoạt động.", "Gập mạnh màn hình máy tính xách tay khi vẫn còn để bút trên phím.", "Tắt máy bằng lệnh Shut down trước khi ngắt nguồn điện cấp cho máy."], "answer": 3, "explanation": "Tắt máy bằng lệnh Shut down giúp hệ điều hành đóng các chương trình an toàn, tránh mất dữ liệu và bảo vệ linh kiện phần cứng.", "keyPoint": "Luôn tắt máy đúng quy trình (Shut down), giữ thiết bị khô ráo và không đặt vật cứng lên bàn phím trước khi gập laptop.", "commonMistake": "Thói quen nhấn giữ nút nguồn hoặc rút điện trực tiếp để tắt máy cho nhanh.", "remedy": "Thực hiện đúng trình tự: Lưu tệp → Đóng ứng dụng → Chọn Start → Power → Shut down."}, {"id": "TN19", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Phát biểu nào sau đây đúng về mối quan hệ giữa hệ điều hành và phần mềm ứng dụng?", "options": ["Phần mềm ứng dụng cần chạy trên nền tảng của hệ điều hành phù hợp.", "Phần mềm ứng dụng có thể tự hoạt động trực tiếp không cần hệ điều hành.", "Hệ điều hành chỉ được cài đặt sau khi đã cài đủ mọi phần mềm ứng dụng.", "Mỗi máy tính chỉ cần cài phần mềm ứng dụng là có thể quản lí phần cứng."], "answer": 0, "explanation": "Hệ điều hành quản lí phần cứng và tạo môi trường nền tảng để các phần mềm ứng dụng hoạt động trên đó.", "keyPoint": "Trình tự cài đặt trên máy tính: Phần cứng → Hệ điều hành → Phần mềm ứng dụng.", "commonMistake": "Nghĩ rằng có thể cài và chạy trực tiếp phần mềm ứng dụng trên máy tính chưa có hệ điều hành.", "remedy": "Liên hệ thực tế: Không có Windows/macOS (hoặc Android/iOS) thì không thể cài đặt hay mở bất kì ứng dụng nào."}, {"id": "TN33", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Để phục vụ việc học trực tuyến trên máy tính để bàn cũ chưa có thiết bị thu hình và thu tiếng, gia đình An cần mua thêm cặp thiết bị nào?", "options": ["Máy in màu và máy quét tài liệu.", "Bàn phím không dây và chuột quang.", "Webcam và tai nghe có kèm micro.", "Loa thùng công suất lớn và máy chiếu."], "answer": 2, "explanation": "Học trực tuyến cần webcam để thu hình ảnh của học sinh và tai nghe có kèm micro để vừa nghe giảng vừa phát biểu ý kiến.", "keyPoint": "Xác định nhu cầu thực tế (thu hình + thu/phát âm thanh) để lựa chọn thiết bị ngoại vi phù hợp.", "commonMistake": "Chọn loa và máy chiếu (chỉ có thiết bị ra, không thu được hình và tiếng của học sinh).", "remedy": "Đối chiếu đủ 2 yêu cầu đề bài nêu: 'thu hình' (Webcam) và 'thu tiếng' (Micro/Tai nghe kèm micro)."}, {"id": "TL01", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "classify", "typeLabel": "Tự luận – Phân loại thiết bị", "level": "Biết", "prompt": "Câu tự luận 1: Em hãy phân loại các thiết bị sau vào đúng 2 nhóm (Thiết bị vào và Thiết bị ra) để hoàn thiện khái niệm và ví dụ minh họa:", "groups": ["Thiết bị vào (Tiếp nhận dữ liệu vào máy)", "Thiết bị ra (Xuất thông tin ra cho người dùng)"], "items": [{"text": "Bàn phím", "group": 0}, {"text": "Chuột máy tính", "group": 0}, {"text": "Micro thu âm", "group": 0}, {"text": "Màn hình", "group": 1}, {"text": "Máy in", "group": 1}, {"text": "Loa máy tính", "group": 1}], "modelAnswer": "• Thiết bị vào dùng để tiếp nhận thông tin, dữ liệu đưa vào máy tính (Ví dụ: bàn phím, chuột, micro, máy quét).\n• Thiết bị ra dùng để đưa thông tin từ máy tính ra ngoài cho con người nhận biết (Ví dụ: màn hình, máy in, loa, máy chiếu).", "explanation": "Bàn phím, chuột, micro đưa tín hiệu vào máy tính; màn hình, máy in, loa xuất thông tin ra bên ngoài.", "keyPoint": "Khái niệm thiết bị vào và thiết bị ra gắn liền với chiều truyền dữ liệu giữa người dùng và máy tính.", "commonMistake": "Xếp nhầm micro vào nhóm thiết bị ra do nhầm với loa.", "remedy": "Nhớ quy tắc: Micro thu tiếng từ miệng người vào máy (Vào), Loa phát tiếng từ máy ra tai người (Ra)."}, {"id": "TL02", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "match", "typeLabel": "Tự luận – Ghép đôi kiến thức", "level": "Biết", "prompt": "Câu tự luận 2: Hãy nối các ý ở cột A với nội dung tương ứng ở cột B về 2 nhóm phần mềm chính và chức năng cơ bản của hệ điều hành:", "pairs": [{"left": "Hai nhóm phần mềm chính của máy tính", "right": "Phần mềm hệ thống và phần mềm ứng dụng"}, {"left": "Chức năng quản lí phần cứng của HĐH", "right": "Điều khiển thiết bị, phân phối tài nguyên hệ thống"}, {"left": "Chức năng quản lí dữ liệu của HĐH", "right": "Tổ chức lưu trữ, quản lí tệp và thư mục"}, {"left": "Chức năng môi trường làm việc của HĐH", "right": "Cung cấp giao diện và nền tảng chạy phần mềm ứng dụng"}], "modelAnswer": "• Hai nhóm phần mềm chính: Phần mềm hệ thống (tiêu biểu là hệ điều hành) và phần mềm ứng dụng.\n• Chức năng cơ bản của hệ điều hành: Quản lí, điều khiển thiết bị phần cứng; tổ chức và quản lí dữ liệu (tệp, thư mục); cung cấp giao diện làm việc và môi trường chạy phần mềm ứng dụng.", "explanation": "Hệ điều hành đóng vai trò trung gian điều khiển phần cứng, quản lí tệp/thư mục và cung cấp môi trường cho ứng dụng chạy.", "keyPoint": "3 chức năng cốt lõi của hệ điều hành: Quản lí phần cứng, quản lí dữ liệu (tệp/thư mục) và cung cấp giao diện/môi trường cho ứng dụng.", "commonMistake": "Nhầm chức năng của phần mềm ứng dụng (soạn văn bản, vẽ tranh) sang cho hệ điều hành.", "remedy": "Ghi nhớ hệ điều hành quản lí chung toàn máy tính, còn công việc cụ thể do phần mềm ứng dụng đảm nhiệm."}, {"id": "TL09", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "short_essay", "typeLabel": "Tự luận – Trả lời ngắn", "level": "Hiểu", "prompt": "Câu tự luận 9: Giải thích vì sao màn hình cảm ứng được xếp vào nhóm thiết bị vừa vào vừa ra. Nêu 2 lưu ý quan trọng để sử dụng và kết nối thiết bị ngoại vi an toàn.", "subPrompts": [{"label": "1. Giải thích màn hình cảm ứng vừa vào vừa ra (nêu đủ 2 chức năng hiển thị và chạm):", "placeholder": "Ví dụ: Màn hình cảm ứng vừa hiển thị thông tin ra ngoài vừa nhận thao tác chạm để nhập lệnh...", "keywords": [["hiển thị", "xuất", "ra"], ["chạm", "nhập", "vào"]], "sample": "Màn hình cảm ứng vừa hiển thị thông tin cho người dùng xem (thiết bị ra), vừa nhận thao tác chạm tay/bút cảm ứng để nhập lệnh, dữ liệu (thiết bị vào)."}, {"label": "2. Nêu 2 lưu ý an toàn khi kết nối và sử dụng thiết bị ngoại vi:", "placeholder": "Ví dụ: Cắm đúng cổng kết nối, giữ thiết bị khô ráo, tắt máy đúng cách...", "keywords": [["cổng", "kết nối", "nguồn", "tắt máy", "khô ráo", "nhẹ nhàng"]], "sample": "Cắm đúng cổng kết nối, không dùng lực mạnh; giữ thiết bị khô ráo, sạch sẽ và tắt máy đúng cách (Shut down) trước khi ngắt nguồn điện."}], "modelAnswer": "• Màn hình cảm ứng vừa hiển thị thông tin cho người dùng xem (thiết bị ra), vừa nhận thao tác chạm tay/bút cảm ứng để nhập lệnh, dữ liệu (thiết bị vào).\n• 2 lưu ý an toàn: Cắm đúng cổng kết nối, không dùng lực mạnh bẻ gãy đầu cắm; giữ thiết bị khô ráo, sạch sẽ và tắt máy đúng cách trước khi ngắt nguồn điện.", "explanation": "Câu trả lời cần giải thích được cả hai chiều dữ liệu của màn hình cảm ứng (hiển thị ra + chạm vào) và nêu được 2 quy tắc an toàn điện/cơ học khi dùng thiết bị.", "keyPoint": "Thiết bị vào – ra kết hợp phải thực hiện đồng thời hai chiều truyền thông tin.", "commonMistake": "Chỉ giải thích được một vế (chỉ nói màn hình dùng để chạm) mà thiếu vế hiển thị thông tin ra.", "remedy": "Khi giải thích thiết bị vừa vào vừa ra, luôn trình bày đủ 2 ý: Chức năng vào là gì? Chức năng ra là gì?"}, {"id": "TL10", "station": 1, "topic": "Chủ đề 1: Máy tính và cộng đồng", "type": "short_essay", "typeLabel": "Tự luận – Phân biệt & Giải thích", "level": "Hiểu", "prompt": "Câu tự luận 10: Phân biệt sự khác nhau giữa hệ điều hành và phần mềm ứng dụng. Nếu máy tính không có hệ điều hành thì các phần mềm ứng dụng có hoạt động được không? Vì sao?", "subPrompts": [{"label": "1. Sự khác nhau giữa hệ điều hành và phần mềm ứng dụng:", "placeholder": "Ví dụ: Hệ điều hành quản lí toàn bộ phần cứng và môi trường chung, còn phần mềm ứng dụng...", "keywords": [["quản lí", "phần cứng", "môi trường"], ["công việc", "cụ thể", "ứng dụng"]], "sample": "Hệ điều hành quản lí toàn bộ tài nguyên phần cứng, phần mềm và tạo môi trường làm việc chung; phần mềm ứng dụng hỗ trợ giải quyết các công việc cụ thể (soạn thảo, tính toán, vẽ...)."}, {"label": "2. Không có hệ điều hành thì phần mềm ứng dụng có hoạt động được không? Vì sao?", "placeholder": "Ví dụ: Không hoạt động được, vì phần mềm ứng dụng cần môi trường của hệ điều hành...", "keywords": [["không"], ["môi trường", "nền tảng", "giao tiếp", "hệ điều hành"]], "sample": "Không hoạt động được, vì phần mềm ứng dụng phải chạy trên môi trường do hệ điều hành cung cấp và nhờ hệ điều hành giao tiếp với phần cứng."}], "modelAnswer": "• Hệ điều hành quản lí toàn bộ tài nguyên phần cứng, phần mềm và tạo môi trường làm việc chung; phần mềm ứng dụng hỗ trợ giải quyết các công việc cụ thể (soạn thảo, tính toán, vẽ...).\n• Không có hệ điều hành thì phần mềm ứng dụng không hoạt động được, vì phần mềm ứng dụng phải chạy trên môi trường do hệ điều hành cung cấp và nhờ hệ điều hành giao tiếp với phần cứng.", "explanation": "Hệ điều hành là lớp trung gian bắt buộc giữa phần cứng và phần mềm ứng dụng.", "keyPoint": "Không có hệ điều hành thì máy tính không thể vận hành các phần mềm ứng dụng.", "commonMistake": "Trả lời 'Không hoạt động được' nhưng không giải thích được lí do là thiếu môi trường nền tảng và trung gian giao tiếp phần cứng.", "remedy": "Luôn trả lời đủ 2 ý: Khẳng định (Không hoạt động được) + Giải thích nguyên nhân (thiếu môi trường chạy và điều khiển phần cứng)."}, {"id": "TN06", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Phần mở rộng của tên tệp thường đứng ở vị trí nào trong tên tệp đầy đủ?", "options": ["Đứng ngay đầu tên tệp và cách phần tên bằng dấu gạch ngang.", "Đứng sau dấu chấm cuối cùng và cho biết loại dữ liệu của tệp.", "Đứng ở giữa tên tệp và bắt buộc phải viết bằng chữ in hoa.", "Đứng sau dấu gạch chéo và cho biết dung lượng của tệp đó."], "answer": 1, "explanation": "Tên tệp đầy đủ gồm Phần tên và Phần mở rộng ngăn cách nhau bởi dấu chấm cuối cùng (ví dụ: BaiTap.docx).", "keyPoint": "Phần mở rộng nằm sau dấu chấm cuối cùng giúp hệ điều hành nhận biết loại tệp và chọn phần mềm phù hợp để mở.", "commonMistake": "Nhầm rằng phần mở rộng cho biết dung lượng hoặc ngày tạo tệp.", "remedy": "Quan sát ví dụ tên tệp thực tế như 'DeCuong.docx' → sau dấu chấm là 'docx' cho biết đây là tệp văn bản."}, {"id": "TN07", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Kí tự nào sau đây không được phép dùng để đặt tên tệp và thư mục trong Windows?", "options": ["Dấu gạch dưới _ và dấu cách.", "Chữ cái tiếng Việt có dấu.", "Các chữ số từ 0 đến 9.", "Dấu hỏi ? và dấu sao *."], "answer": 3, "explanation": "Hệ điều hành Windows cấm sử dụng 9 kí tự đặc biệt trong tên tệp/thư mục: \\ / : * ? \" < > |", "keyPoint": "Không dùng các kí tự đặc biệt (\\ / : * ? \" < > |) khi đặt tên tệp và thư mục.", "commonMistake": "Nhầm rằng dấu gạch dưới (_) hoặc dấu cách bị cấm dùng trong tên tệp.", "remedy": "Dấu gạch dưới (_) và dấu gạch ngang (-) được khuyến khích dùng để tách từ thay cho dấu cách."}, {"id": "TN08", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Việc tạo ra bản sao của dữ liệu quan trọng và lưu ở một nơi khác nhằm phòng tránh mất mát được gọi là gì?", "options": ["Nén tệp dữ liệu.", "Phân mảnh ổ đĩa.", "Sao lưu dữ liệu.", "Định dạng ổ đĩa."], "answer": 2, "explanation": "Sao lưu dữ liệu (Backup) là tạo bản sao dự phòng lưu ở thiết bị ngoài (USB, ổ cứng rời) hoặc dịch vụ đám mây để khôi phục khi cần.", "keyPoint": "Sao lưu dữ liệu là biện pháp quan trọng nhất để bảo vệ dữ liệu trước sự cố hỏng máy, xóa nhầm hoặc virus.", "commonMistake": "Nhầm sao lưu dữ liệu với nén tệp (chỉ giảm dung lượng, vẫn nằm ở chỗ cũ).", "remedy": "Nhớ từ khóa: 'tạo bản sao' và 'lưu ở một nơi khác' chính là Sao lưu dữ liệu."}, {"id": "TN20", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Cho danh sách các tệp: BaiTap.docx, BangDiem.xlsx, HinhNen.jpg, AmThanh.mp3. Tệp nào là tệp bảng tính điện tử?", "options": ["BaiTap.docx.", "HinhNen.jpg.", "BangDiem.xlsx.", "AmThanh.mp3."], "answer": 2, "explanation": "Phần mở rộng .xlsx là định dạng chuẩn của tệp bảng tính điện tử Microsoft Excel.", "keyPoint": ".docx (văn bản Word), .xlsx (bảng tính Excel), .pptx (trình chiếu PowerPoint), .jpg/.png (hình ảnh), .mp3 (âm thanh).", "commonMistake": "Nhầm lẫn giữa .docx (văn bản) và .xlsx (bảng tính).", "remedy": "Ghi nhớ chữ cái đầu của phần mở rộng: d = Document (văn bản), x = Excel (bảng tính), p = PowerPoint (trình chiếu)."}, {"id": "TN21", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Vì sao nên đặt tên thư mục và tệp một cách ngắn gọn, rõ nghĩa và theo quy tắc thống nhất?", "options": ["Giúp tăng dung lượng trống của ổ đĩa cứng lên gấp đôi.", "Giúp dễ dàng nhận biết nội dung và tìm kiếm nhanh khi cần.", "Giúp máy tính tự động diệt sạch các loại virus độc hại.", "Giúp tệp tin có thể mở được bằng mọi phần mềm khác nhau."], "answer": 1, "explanation": "Đặt tên tệp và thư mục khoa học giúp người dùng nhận diện ngay nội dung bên trong mà không cần mở từng tệp, đồng thời tìm kiếm nhanh chóng.", "keyPoint": "Đặt tên tệp/thư mục rõ nghĩa giúp quản lí dữ liệu khoa học, tránh nhầm lẫn và tiết kiệm thời gian tìm kiếm.", "commonMistake": "Đặt tên tệp tùy tiện như 'abc', 'moi1', 'khongten' khiến sau này không tìm lại được.", "remedy": "Luôn đặt tên tệp thể hiện rõ nội dung tài liệu (ví dụ: OnTap_HK1_Tin7.docx)."}, {"id": "TN22", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Mục đích chính của việc sao lưu dữ liệu học tập lên ổ đĩa USB hoặc dịch vụ đám mây là gì?", "options": ["Đảm bảo có thể khôi phục lại dữ liệu khi máy tính bị hỏng hoặc nhiễm virus.", "Làm cho các tệp văn bản tự động được định dạng đẹp hơn khi in ra giấy.", "Ngăn không cho người khác nhìn thấy tên các thư mục trên máy tính.", "Giảm tốc độ tiêu thụ điện năng của màn hình máy tính khi làm việc."], "answer": 0, "explanation": "Khi máy tính gặp sự cố phần cứng, hỏng hệ điều hành hoặc bị virus phá hỏng tệp, bản sao trên USB hoặc đám mây giúp khôi phục nguyên vẹn dữ liệu.", "keyPoint": "Sao lưu ngoài máy tính (USB, ổ cứng rời, Google Drive/OneDrive) bảo vệ dữ liệu an toàn ngay cả khi máy tính bị hỏng.", "commonMistake": "Sao lưu bản sao vào ngay cùng một thư mục trên cùng ổ đĩa với bản gốc.", "remedy": "Bản sao lưu phải đặt ở thiết bị lưu trữ khác hoặc dịch vụ lưu trữ đám mây."}, {"id": "TN34", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Trước khi mang máy tính đi cài lại hệ điều hành ở ổ đĩa C:, Minh có nhiều tệp bài tập Tin học quan trọng đang lưu trên màn hình nền (Desktop). Minh nên làm gì để không bị mất dữ liệu?", "options": ["Sao chép các tệp đó sang ổ đĩa khác (như ổ D:) hoặc lưu vào USB, đám mây.", "Đổi tên toàn bộ các tệp bài tập đó sang chữ in hoa không dấu ngay trên Desktop.", "Xóa bớt các tệp ảnh trên máy rồi để nguyên tệp bài tập ở màn hình nền.", "Nén các tệp đó thành một tệp duy nhất và vẫn giữ nguyên trong ổ đĩa C:."], "answer": 0, "explanation": "Màn hình nền (Desktop) nằm trong ổ đĩa hệ thống C:. Khi cài lại Windows, ổ C: sẽ bị định dạng xóa sạch nên bắt buộc phải sao lưu dữ liệu sang ổ D:, USB hoặc đám mây.", "keyPoint": "Desktop, Documents, Downloads mặc định nằm trên ổ C: — cần sao lưu sang ổ khác trước khi cài lại máy.", "commonMistake": "Nghĩ rằng nén tệp lại hoặc đổi tên ngay trên Desktop thì khi cài lại Windows sẽ không bị mất.", "remedy": "Luôn lưu dữ liệu học tập ở ổ D: hoặc đám mây, hạn chế lưu tài liệu quan trọng trực tiếp trên Desktop."}, {"id": "TL03", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "match", "typeLabel": "Tự luận – Ghép phần mở rộng tệp", "level": "Biết", "prompt": "Câu tự luận 3: Nêu công dụng của phần mở rộng tên tệp và nối 4 phần mở rộng thường gặp ở cột A với loại tệp tương ứng ở cột B:", "pairs": [{"left": "Phần mở rộng .docx", "right": "Tệp văn bản soạn thảo bằng Microsoft Word"}, {"left": "Phần mở rộng .xlsx", "right": "Tệp bảng tính điện tử Microsoft Excel"}, {"left": "Phần mở rộng .jpg hoặc .png", "right": "Tệp dữ liệu hình ảnh"}, {"left": "Phần mở rộng .mp3", "right": "Tệp dữ liệu âm thanh"}], "modelAnswer": "• Công dụng: Phần mở rộng dùng để xác định loại tệp và giúp hệ điều hành biết nên dùng phần mềm nào để mở tệp.\n• Ví dụ: .docx (tệp văn bản Word), .xlsx (tệp bảng tính Excel), .jpg hoặc .png (tệp hình ảnh), .mp3 (tệp âm thanh).", "explanation": "Mỗi phần mềm tạo ra tệp có phần mở rộng đặc trưng giúp hệ điều hành nhận diện và mở đúng chương trình.", "keyPoint": "Phần mở rộng cho biết định dạng tệp và phần mềm tương ứng để mở tệp.", "commonMistake": "Tự ý sửa đổi phần mở rộng khi đổi tên tệp khiến máy tính không mở được tệp.", "remedy": "Khi đổi tên tệp, chỉ sửa phần tên phía trước dấu chấm, giữ nguyên phần mở rộng phía sau."}, {"id": "TL04", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "classify", "typeLabel": "Tự luận – Phân nhóm thao tác quản lí", "level": "Biết", "prompt": "Câu tự luận 4: Em hãy phân loại các thao tác sau vào đúng nhóm 'Thao tác quản lí tệp/thư mục cơ bản' và 'Thao tác chỉnh sửa nội dung bên trong văn bản':", "groups": ["Thao tác quản lí tệp và thư mục", "Thao tác soạn thảo bên trong văn bản"], "items": [{"text": "Tạo mới thư mục (New Folder)", "group": 0}, {"text": "Đổi tên tệp/thư mục (Rename)", "group": 0}, {"text": "Sao chép và Di chuyển (Copy / Cut - Paste)", "group": 0}, {"text": "Xóa và Tìm kiếm tệp/thư mục (Delete / Search)", "group": 0}, {"text": "Căn lề đoạn văn bản (Align Center)", "group": 1}, {"text": "Đổi màu chữ và cỡ chữ đoạn văn", "group": 1}], "modelAnswer": "• Các thao tác cơ bản để quản lí tệp và thư mục gồm: Tạo mới thư mục/tệp, đổi tên (Rename), sao chép (Copy), di chuyển (Cut/Paste), xóa (Delete) và tìm kiếm tệp/thư mục.", "explanation": "Quản lí tệp và thư mục làm việc với đối tượng tệp/thư mục trên hệ điều hành (tạo mới, đổi tên, sao chép, di chuyển, xóa, tìm kiếm).", "keyPoint": "6 thao tác quản lí tệp và thư mục cơ bản: Tạo mới, Đổi tên, Sao chép, Di chuyển, Xóa, Tìm kiếm.", "commonMistake": "Lẫn lộn giữa thao tác quản lí đối tượng tệp/thư mục với thao tác định dạng nội dung bên trong phần mềm soạn thảo.", "remedy": "Phân biệt thao tác thực hiện trong File Explorer (quản lí tệp/thư mục) với thao tác bên trong Word/Excel."}, {"id": "TL11", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "short_essay", "typeLabel": "Tự luận – Giải thích ý nghĩa", "level": "Hiểu", "prompt": "Câu tự luận 11: Giải thích vì sao cần đặt tên tệp, thư mục ngắn gọn, dễ nhớ, có quy tắc và cần sao lưu dữ liệu định kì.", "subPrompts": [{"label": "1. Vì sao cần đặt tên tệp, thư mục ngắn gọn, dễ nhớ, có quy tắc?", "placeholder": "Ví dụ: Giúp nhận biết nhanh nội dung, tránh nhầm lẫn và dễ tìm kiếm lại...", "keywords": [["nhận biết", "nội dung", "tìm kiếm", "nhầm lẫn", "quản lí"]], "sample": "Đặt tên ngắn gọn, rõ nghĩa, theo quy tắc giúp nhận biết nhanh nội dung, tránh nhầm lẫn và dễ tìm kiếm lại sau này."}, {"label": "2. Vì sao cần sao lưu dữ liệu định kì?", "placeholder": "Ví dụ: Giúp bảo toàn và khôi phục tài liệu khi máy tính bị hỏng, xóa nhầm hoặc nhiễm virus...", "keywords": [["khôi phục", "bảo toàn", "mất", "hỏng", "virus"]], "sample": "Sao lưu dữ liệu định kì (sang USB, ổ đĩa khác hoặc đám mây) giúp bảo toàn và khôi phục tài liệu khi máy tính bị hỏng, mất cắp, xóa nhầm hoặc nhiễm virus."}], "modelAnswer": "• Đặt tên ngắn gọn, rõ nghĩa, theo quy tắc giúp nhận biết nhanh nội dung, tránh nhầm lẫn và dễ tìm kiếm lại sau này.\n• Sao lưu dữ liệu định kì (sang USB, ổ đĩa khác hoặc đám mây) giúp bảo toàn và khôi phục tài liệu khi máy tính bị hỏng, mất cắp, xóa nhầm hoặc nhiễm virus.", "explanation": "Trình bày đầy đủ 2 ý: lợi ích của đặt tên khoa học (dễ nhận biết, dễ tìm kiếm) và lợi ích của sao lưu định kì (phòng ngừa mất dữ liệu, khôi phục khi gặp sự cố).", "keyPoint": "Tổ chức khoa học giúp tìm nhanh; sao lưu định kì giúp an toàn dữ liệu.", "commonMistake": "Chỉ trả lời được một trong hai ý của câu hỏi.", "remedy": "Đọc kĩ câu hỏi có 2 vế nối bằng chữ 'và' để trả lời đủ cả 2 ý."}, {"id": "TL17", "station": 2, "topic": "Chủ đề 2: Tổ chức lưu trữ dữ liệu", "type": "fill", "typeLabel": "Tự luận – Thực hành cây thư mục & đặt tên tệp", "level": "Vận dụng", "prompt": "Câu tự luận 17: Thiết kế cây thư mục trong ổ đĩa D: lưu tài liệu Học kì I gồm thư mục gốc Hoc_tap_HK1, bên trong có 3 thư mục môn Tin_hoc, Toan, Ngu_van; mỗi môn có 2 thư mục con Bai_hoc và Bai_tap. Hãy viết đường dẫn đầy đủ đến thư mục Bai_tap của môn Tin học và đặt tên tệp đề cương ôn tập Tin học 7 sao cho khoa học:", "fields": [{"label": "a) Đường dẫn đầy đủ đến thư mục Bai_tap của môn Tin học:", "placeholder": "Ví dụ: D:\\Hoc_tap_HK1\\...", "accepted": ["D:\\Hoc_tap_HK1\\Tin_hoc\\Bai_tap", "D:/Hoc_tap_HK1/Tin_hoc/Bai_tap"]}, {"label": "b) Đặt tên tệp đề cương ôn tập môn Tin học 7 (tệp Word .docx, ngắn gọn, không dấu, dùng dấu gạch dưới):", "placeholder": "Ví dụ: De_cuong_on_tap_HK1_Tin_hoc_7.docx", "accepted": ["De_cuong_on_tap_HK1_Tin_hoc_7.docx", "De_cuong_on_tap_Tin_hoc_7.docx", "De_cuong_HK1_Tin_hoc_7.docx", "On_tap_HK1_Tin_hoc_7.docx", "De_cuong_on_tap_Tin_7.docx"]}], "modelAnswer": "• Sơ đồ cây thư mục trong ổ đĩa D::\n  D:\\Hoc_tap_HK1\n   ├── Tin_hoc (Bai_hoc, Bai_tap)\n   ├── Toan (Bai_hoc, Bai_tap)\n   └── Ngu_van (Bai_hoc, Bai_tap)\n• Đường dẫn đến thư mục bài tập Tin học: D:\\Hoc_tap_HK1\\Tin_hoc\\Bai_tap\n• Tên tệp khoa học: De_cuong_on_tap_HK1_Tin_hoc_7.docx", "explanation": "Đường dẫn đi từ tên ổ đĩa (D:) qua từng cấp thư mục ngăn cách bởi dấu gạch chéo ngược (\\). Tên tệp cần nêu rõ nội dung, môn học, lớp và có phần mở rộng .docx.", "keyPoint": "Đường dẫn đầy đủ bắt đầu từ tên ổ đĩa (D:\\) theo thứ tự từ thư mục mẹ đến thư mục con.", "commonMistake": "Viết thiếu tên ổ đĩa D: hoặc quên phần mở rộng .docx khi đặt tên tệp đầy đủ.", "remedy": "Kiểm tra lại thứ tự các cấp thư mục: Ổ đĩa → Thư mục năm/kì → Thư mục môn học → Thư mục phân loại."}, {"id": "TN09", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Mạng xã hội là hệ thống thông tin cung cấp cho cộng đồng người sử dụng mạng các dịch vụ nào?", "options": ["Lưu trữ, cung cấp, sử dụng, tìm kiếm và chia sẻ thông tin với nhau.", "Sửa chữa phần cứng máy tính và cài đặt hệ điều hành từ xa miễn phí.", "Soạn thảo bảng tính điện tử và lập trình điều khiển thiết bị ngoại vi.", "Thay thế hoàn toàn sách giáo khoa và các lớp học trực tiếp ở trường."], "answer": 0, "explanation": "Mạng xã hội cung cấp cho cộng đồng người dùng các dịch vụ lưu trữ, cung cấp, sử dụng, tìm kiếm và chia sẻ thông tin qua mạng.", "keyPoint": "Mạng xã hội là nền tảng kết nối cộng đồng để trao đổi, chia sẻ và tìm kiếm thông tin.", "commonMistake": "Cho rằng mạng xã hội có thể thay thế hoàn toàn việc học trực tiếp ở trường.", "remedy": "Ghi nhớ 5 từ khóa chức năng của mạng xã hội: lưu trữ, cung cấp, sử dụng, tìm kiếm, chia sẻ thông tin."}, {"id": "TN10", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Ứng dụng nào sau đây là một mạng xã hội phổ biến hiện nay?", "options": ["Microsoft Excel.", "Facebook.", "Unikey.", "Notepad."], "answer": 1, "explanation": "Facebook là mạng xã hội phổ biến; còn Excel là phần mềm bảng tính, Unikey là bộ gõ tiếng Việt, Notepad là trình soạn thảo văn bản.", "keyPoint": "Các mạng xã hội phổ biến hiện nay gồm Facebook, Zalo, YouTube, TikTok, Instagram...", "commonMistake": "Nhầm lẫn giữa các công cụ tiện ích trên máy tính (Unikey, Notepad) với dịch vụ mạng xã hội.", "remedy": "Mạng xã hội luôn gắn với kết nối Internet và tài khoản cộng đồng người dùng."}, {"id": "TN11", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Hành vi nào sau đây thể hiện cách ứng xử văn minh khi giao tiếp trên mạng?", "options": ["Viết bình luận bằng toàn bộ chữ in hoa để gây chú ý.", "Chia sẻ ngay tin đồn giật gân khi chưa kịp kiểm chứng.", "Tự ý đăng ảnh chụp trộm bạn học lên trang cá nhân.", "Sử dụng ngôn từ lịch sự, tôn trọng ý kiến của người khác."], "answer": 3, "explanation": "Giao tiếp văn minh trên mạng đòi hỏi ngôn từ lịch sự, tôn trọng người khác, không phát tán tin giả và tôn trọng quyền riêng tư.", "keyPoint": "Giao tiếp qua mạng cũng cần tuân thủ chuẩn mực đạo đức và văn hóa như giao tiếp trực tiếp ngoài đời thực.", "commonMistake": "Nghĩ rằng viết toàn bộ chữ in hoa trên mạng là bình thường (thực tế trong văn hóa mạng, viết toàn chữ hoa mang ý nghĩa quát mắng).", "remedy": "Luôn giữ thái độ tôn trọng, lịch sự và kiểm tra nội dung trước khi nhấn nút gửi bình luận."}, {"id": "TN23", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Rủi ro nào sau đây dễ xảy ra nhất khi học sinh dành quá nhiều thời gian cho mạng xã hội mỗi ngày?", "options": ["Máy tính bị hỏng phần cứng ngay lập tức do mở nhiều trang web.", "Mất hoàn toàn khả năng sử dụng bàn phím và chuột máy tính.", "Không thể đăng nhập lại vào hệ điều hành Windows trên máy tính.", "Ảnh hưởng xấu đến sức khỏe thể chất, kết quả học tập và giao tiếp thực tế."], "answer": 3, "explanation": "Lạm dụng mạng xã hội dễ dẫn tới nghiện mạng, giảm thị lực, thiếu ngủ, xao nhãng học tập và hạn chế giao tiếp trực tiếp với gia đình, bạn bè.", "keyPoint": "Sử dụng mạng xã hội cần có thời gian biểu hợp lí để cân bằng giữa học tập, nghỉ ngơi và giải trí.", "commonMistake": "Cho rằng dùng mạng xã hội nhiều sẽ làm hỏng phần cứng máy tính.", "remedy": "Phân tích tác động thực tế đối với con người: sức khỏe, thời gian học tập và các mối quan hệ xung quanh."}, {"id": "TN24", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Hành động nào sau đây bị xem là thiếu văn minh và có thể gây tổn thương cho người khác trên mạng?", "options": ["Nhắn tin hỏi thăm bài tập với bạn cùng lớp vào khung giờ hợp lí.", "Gửi lời chúc mừng sinh nhật bạn trên nhóm lớp bằng ngôn từ vui vẻ.", "Chế giễu ngoại hình của bạn học dưới phần bình luận công khai.", "Chia sẻ đường link bài giảng môn Tin học hữu ích cho các bạn."], "answer": 2, "explanation": "Chế giễu ngoại hình người khác trên không gian mạng là hành vi thiếu văn hóa, xúc phạm danh dự và có thể trở thành bắt nạt qua mạng.", "keyPoint": "Không bình luận ác ý, miệt thị, chế giễu hay công kích bất kì ai trên môi trường số.", "commonMistake": "Coi việc bình luận trêu chọc ngoại hình bạn bè công khai chỉ là đùa vui vô hại.", "remedy": "Đặt mình vào vị trí người nhận bình luận trước khi viết bất cứ điều gì lên mạng."}, {"id": "TN25", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Khi đọc được một tin tức gây hoang mang trên mạng xã hội chưa rõ nguồn gốc, em nên làm gì?", "options": ["Kiểm chứng thông tin từ các nguồn chính thống trước khi tin hoặc chia sẻ.", "Chia sẻ ngay lập tức cho thật nhiều bạn bè để mọi người cùng biết sớm.", "Bình luận chỉ trích gay gắt người đăng bài dù chưa biết đúng hay sai.", "Sao chép nội dung đó và đăng lại lên trang cá nhân để tăng lượt thích."], "answer": 0, "explanation": "Cần kiểm chứng thông tin qua báo chí chính thống, cơ quan chức năng hoặc hỏi người lớn trước khi tin và tuyệt đối không chia sẻ tin chưa kiểm chứng.", "keyPoint": "Không tiếp tay lan truyền tin giả, tin sai sự thật trên mạng xã hội.", "commonMistake": "Vội vàng chia sẻ với tâm lí 'cảnh báo cho mọi người' khi chưa kiểm tra độ xác thực.", "remedy": "Áp dụng quy tắc 3 bước: Dừng lại → Kiểm chứng nguồn chính thống → Chỉ chia sẻ khi chắc chắn đúng."}, {"id": "TN35", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Một tài khoản lạ nhắn tin qua mạng xã hội nói rằng em trúng thưởng điện thoại và yêu cầu gửi mật khẩu tài khoản cùng mã xác nhận gửi về máy. Cách xử lí an toàn nhất là gì?", "options": ["Gửi thử mã xác nhận trước, nếu nhận được quà thì mới gửi mật khẩu.", "Nhắn lại hỏi thêm địa chỉ cửa hàng và gửi ảnh thẻ học sinh để xác minh.", "Chia sẻ đường link nhận thưởng đó vào nhóm lớp để các bạn cùng nhận.", "Không trả lời, không cung cấp thông tin, chặn tài khoản và báo cho người lớn."], "answer": 3, "explanation": "Đây là chiêu trò lừa đảo chiếm đoạt tài khoản qua mạng. Tuyệt đối không cung cấp mật khẩu, mã OTP hay thông tin cá nhân và cần báo ngay cho người lớn.", "keyPoint": "Không bao giờ chia sẻ mật khẩu hoặc mã xác nhận (OTP) cho bất kì ai qua mạng.", "commonMistake": "Tin vào lời hứa trúng thưởng miễn phí và gửi thử mã xác nhận về điện thoại.", "remedy": "Nhớ nguyên tắc vàng: Không có phần thưởng tự nhiên rơi xuống từ tài khoản lạ; cung cấp OTP là mất quyền kiểm soát tài khoản."}, {"id": "TN36", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Thấy một bạn cùng lớp bị người khác tạo tài khoản giả mạo đăng bài nói xấu trên mạng xã hội, em nên ứng xử như thế nào?", "options": ["Vào bình luận trêu chọc thêm cho vui vì nghĩ đó chỉ là chuyện trên mạng.", "Không hùa theo, động viên bạn, khuyên bạn báo cáo tài khoản giả và nhờ thầy cô, gia đình hỗ trợ.", "Chia sẻ bài viết đó lên trang cá nhân để hỏi xem ai là người đã lập tài khoản giả.", "Tự lập một tài khoản giả khác để nhắn tin chửi bới lại người đã đăng bài nói xấu."], "answer": 1, "explanation": "Khi thấy bạn bị bắt nạt hoặc bôi nhọ trên mạng, cần đứng về phía bảo vệ nạn nhân, không chia sẻ làm lan rộng thông tin xấu, báo cáo vi phạm và nhờ thầy cô, gia đình can thiệp.", "keyPoint": "Chung tay phòng chống bắt nạt qua mạng bằng cách không hùa theo, lưu bằng chứng, báo cáo vi phạm và báo người lớn.", "commonMistake": "Chia sẻ bài nói xấu lên trang cá nhân để hỏi thăm (vô tình làm bài viết xấu lan truyền rộng hơn).", "remedy": "Không chia sẻ bài viết bôi nhọ; chỉ chụp màn hình làm bằng chứng và gửi cho thầy cô/phụ huynh xử lí."}, {"id": "TL05", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "classify", "typeLabel": "Tự luận – Phân loại chức năng mạng xã hội", "level": "Biết", "prompt": "Câu tự luận 5: Em hãy phân loại các hoạt động sau vào đúng nhóm 'Chức năng cơ bản của mạng xã hội' và 'Hành vi bị nghiêm cấm trên mạng xã hội':", "groups": ["Chức năng cơ bản của mạng xã hội", "Hành vi bị nghiêm cấm trên mạng"], "items": [{"text": "Kết nối, nhắn tin và gọi điện giao tiếp với người thân, bạn bè", "group": 0}, {"text": "Chia sẻ tài liệu học tập, hình ảnh, video lành mạnh", "group": 0}, {"text": "Tìm kiếm thông tin và tham gia nhóm học tập cùng sở thích", "group": 0}, {"text": "Đăng tải tin giả gây hoang mang dư luận", "group": 1}, {"text": "Bôi nhọ, xúc phạm danh dự người khác trên mạng", "group": 1}], "modelAnswer": "• Mạng xã hội là hệ thống thông tin cung cấp cho cộng đồng người dùng các dịch vụ lưu trữ, cung cấp, sử dụng, tìm kiếm và chia sẻ thông tin.\n• 3 chức năng cơ bản: Kết nối và giao tiếp (nhắn tin, gọi điện); chia sẻ thông tin (văn bản, hình ảnh, video); tìm kiếm thông tin và tham gia cộng đồng cùng sở thích/học tập.", "explanation": "Mạng xã hội hỗ trợ giao tiếp, chia sẻ và tìm kiếm thông tin hữu ích; nghiêm cấm các hành vi phát tán tin giả và xúc phạm người khác.", "keyPoint": "3 nhóm chức năng chính: Kết nối giao tiếp – Chia sẻ thông tin – Tìm kiếm & tham gia cộng đồng.", "commonMistake": "Nhầm lẫn giữa quyền chia sẻ thông tin với việc tự ý phát tán tin chưa kiểm chứng.", "remedy": "Luôn gắn quyền sử dụng các chức năng mạng xã hội với trách nhiệm tuân thủ pháp luật và đạo đức."}, {"id": "TL06", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "classify", "typeLabel": "Tự luận – Quy tắc ứng xử văn minh", "level": "Biết", "prompt": "Câu tự luận 6: Em hãy phân loại các hành vi sau thành 'Quy tắc ứng xử văn minh trên mạng' và 'Hành vi thiếu văn minh cần tránh':", "groups": ["Quy tắc ứng xử văn minh (Nên làm)", "Hành vi thiếu văn minh (Cần tránh)"], "items": [{"text": "Dùng ngôn ngữ lịch sự, tôn trọng ý kiến người khác", "group": 0}, {"text": "Kiểm chứng thông tin chính thống trước khi chia sẻ", "group": 0}, {"text": "Tôn trọng quyền riêng tư, xin phép trước khi đăng ảnh người khác", "group": 0}, {"text": "Không bắt nạt, chế giễu, công kích người khác trên mạng", "group": 0}, {"text": "Bình luận thô lỗ, miệt thị ngoại hình bạn bè", "group": 1}, {"text": "Tự ý đăng ảnh riêng tư của người khác khi chưa được đồng ý", "group": 1}], "modelAnswer": "4 quy tắc ứng xử văn minh:\n(1) Dùng ngôn ngữ lịch sự, tôn trọng người khác;\n(2) Không đăng tải, chia sẻ tin giả hoặc nội dung xấu độc;\n(3) Tôn trọng quyền riêng tư, không tự ý đăng ảnh/thông tin của người khác;\n(4) Không bắt nạt, chế giễu, công kích người khác trên mạng.", "explanation": "4 quy tắc cốt lõi giúp xây dựng môi trường mạng an toàn, lành mạnh và tôn trọng lẫn nhau.", "keyPoint": "4 quy tắc: Ngôn từ lịch sự – Nói không với tin giả – Tôn trọng riêng tư – Không bắt nạt qua mạng.", "commonMistake": "Quên quy tắc tôn trọng quyền riêng tư (tự ý đăng ảnh chụp bạn bè lên mạng).", "remedy": "Ghi nhớ: Hình ảnh và thông tin của người khác thuộc quyền riêng tư của họ, cần được tôn trọng."}, {"id": "TL12", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "short_essay", "typeLabel": "Tự luận – Phân tích 2 mặt mạng xã hội", "level": "Hiểu", "prompt": "Câu tự luận 12: Phân tích 2 mặt tích cực và 2 tác hại (rủi ro) có thể gặp khi học sinh sử dụng mạng xã hội thiếu kiểm soát.", "subPrompts": [{"label": "1. Nêu 2 mặt tích cực của mạng xã hội đối với học sinh:", "placeholder": "Ví dụ: Trao đổi bài học nhanh chóng với thầy cô, bạn bè; mở rộng kiến thức và kết nối người thân...", "keywords": [["học tập", "bài học", "kiến thức", "kết nối", "trao đổi"]], "sample": "Tích cực: Hỗ trợ trao đổi bài học nhanh chóng với thầy cô, bạn bè; mở rộng kiến thức và kết nối với người thân ở xa."}, {"label": "2. Nêu 2 tác hại (rủi ro) khi sử dụng thiếu kiểm soát:", "placeholder": "Ví dụ: Dễ gây nghiện làm sa sút học tập và hại sức khỏe; dễ gặp tin giả, lừa đảo hoặc bắt nạt qua mạng...", "keywords": [["nghiện", "sức khỏe", "học tập", "tin giả", "lừa đảo", "bắt nạt"]], "sample": "Tác hại/rủi ro: Dễ gây nghiện làm sa sút học tập và hại sức khỏe (mỏi mắt, thiếu ngủ); dễ gặp tin giả, lừa đảo, lộ thông tin cá nhân hoặc bị bắt nạt qua mạng."}], "modelAnswer": "• Tích cực: Hỗ trợ trao đổi bài học nhanh chóng với thầy cô, bạn bè; mở rộng kiến thức và kết nối với người thân ở xa.\n• Tác hại/rủi ro: Dễ gây nghiện làm sa sút học tập và hại sức khỏe (mỏi mắt, thiếu ngủ); dễ gặp tin giả, lừa đảo, lộ thông tin cá nhân hoặc bị bắt nạt qua mạng.", "explanation": "Mạng xã hội là công cụ hai mặt: mang lại nhiều tiện ích học tập và kết nối nếu dùng đúng cách, nhưng gây hại sức khỏe, học tập và an toàn cá nhân nếu lạm dụng.", "keyPoint": "Phân tích đầy đủ cả 2 vế: Mặt tích cực (học tập, kết nối) và Tác hại (sức khỏe, sa sút học tập, rủi ro an toàn mạng).", "commonMistake": "Chỉ nêu được tác hại mà quên nêu mặt tích cực của mạng xã hội.", "remedy": "Chia bài làm thành 2 gạch đầu dòng rõ ràng: Tích cực và Tác hại."}, {"id": "TL13", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "short_essay", "typeLabel": "Tự luận – Bảo mật thông tin cá nhân", "level": "Hiểu", "prompt": "Câu tự luận 13: Thế nào là thông tin cá nhân cần bảo mật trên mạng? Giải thích vì sao không nên chia sẻ công khai thông tin cá nhân và vị trí hiện tại lên mạng xã hội.", "subPrompts": [{"label": "1. Kể tên các thông tin cá nhân cần bảo mật trên mạng:", "placeholder": "Ví dụ: Họ tên đầy đủ, ngày sinh, địa chỉ nhà, số điện thoại, số CCCD, mật khẩu tài khoản...", "keywords": [["số điện thoại", "địa chỉ", "mật khẩu", "cccd", "căn cước", "ngày sinh"]], "sample": "Thông tin cá nhân cần bảo mật gồm: Họ tên đầy đủ, ngày sinh, địa chỉ nhà, số điện thoại, số căn cước công dân, mật khẩu tài khoản, thông tin trường lớp chi tiết..."}, {"label": "2. Giải thích vì sao không nên chia sẻ công khai thông tin cá nhân và vị trí hiện tại:", "placeholder": "Ví dụ: Kẻ xấu có thể lợi dụng để giả mạo tài khoản, lừa đảo gia đình hoặc theo dõi gây mất an toàn...", "keywords": [["lừa đảo", "giả mạo", "theo dõi", "kẻ xấu", "an toàn"]], "sample": "Không nên chia sẻ công khai vì kẻ xấu có thể lợi dụng để giả mạo tài khoản, lừa đảo gia đình, quấy rối hoặc theo dõi gây mất an toàn ngoài đời thực."}], "modelAnswer": "• Thông tin cá nhân cần bảo mật gồm: Họ tên đầy đủ, ngày sinh, địa chỉ nhà, số điện thoại, số căn cước công dân, mật khẩu tài khoản, thông tin trường lớp chi tiết...\n• Không nên chia sẻ công khai vì kẻ xấu có thể lợi dụng để giả mạo tài khoản, lừa đảo gia đình, quấy rối hoặc theo dõi gây mất an toàn ngoài đời thực.", "explanation": "Thông tin cá nhân nhạy cảm và định vị thời gian thực nếu bị lộ sẽ tạo điều kiện cho kẻ xấu thực hiện hành vi lừa đảo hoặc xâm hại ngoài đời thực.", "keyPoint": "Bảo vệ thông tin cá nhân và vị trí hiện tại chính là bảo vệ an toàn cho bản thân và gia đình.", "commonMistake": "Thói quen check-in vị trí nhà riêng, trường học và đăng ảnh thẻ học sinh lên chế độ công khai.", "remedy": "Kiểm tra quyền riêng tư bài đăng và tuyệt đối không công khai số điện thoại, địa chỉ, giấy tờ cá nhân."}, {"id": "TL18", "station": 3, "topic": "Chủ đề 3: Văn hóa & An toàn số", "type": "order", "typeLabel": "Tự luận – Sắp xếp quy trình xử lí", "level": "Vận dụng", "prompt": "Câu tự luận 18: Khi nhận tin nhắn từ tài khoản lạ tự xưng người quen của bố mẹ, yêu cầu chụp ảnh CCCD và gửi mã OTP để nhận quà trúng thưởng, em hãy sắp xếp 4 bước xử lí theo đúng thứ tự an toàn:", "steps": ["Bước 1: Giữ bình tĩnh, tuyệt đối không trả lời tin nhắn, không chụp ảnh giấy tờ và không cung cấp mã OTP.", "Bước 2: Chụp ảnh màn hình cuộc trò chuyện để lưu làm bằng chứng (nếu cần).", "Bước 3: Chặn và báo cáo tài khoản lạ đó với quản trị viên mạng xã hội.", "Bước 4: Báo ngay cho bố mẹ hoặc thầy cô giáo biết để xác minh và cảnh báo kịp thời."], "modelAnswer": "1. Giữ bình tĩnh, tuyệt đối không trả lời tin nhắn, không chụp ảnh giấy tờ và không cung cấp mã OTP.\n2. Chụp ảnh màn hình cuộc trò chuyện để lưu làm bằng chứng (nếu cần).\n3. Chặn và báo cáo tài khoản lạ đó với quản trị viên mạng xã hội.\n4. Báo ngay cho bố mẹ hoặc thầy cô giáo biết để xác minh và cảnh báo kịp thời.", "explanation": "Ưu tiên hàng đầu là không cung cấp thông tin/OTP, sau đó lưu bằng chứng, chặn/báo cáo tài khoản lừa đảo và thông báo cho người lớn.", "keyPoint": "4 bước ứng phó lừa đảo trực tuyến: Không cung cấp thông tin → Lưu bằng chứng → Chặn & Báo cáo → Báo người lớn.", "commonMistake": "Chặn tài khoản trước khi kịp lưu bằng chứng hoặc tự ý nhắn tin tranh cãi với kẻ lừa đảo.", "remedy": "Ghi nhớ trình tự 4 bước chuẩn để áp dụng trong mọi tình huống gặp tin nhắn lừa đảo."}, {"id": "TN12", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Trong phần mềm bảng tính, địa chỉ của ô nằm ở cột D, hàng 7 được viết là gì?", "options": ["7D.", "D:7.", "D7.", "D-7."], "answer": 2, "explanation": "Địa chỉ của một ô tính được viết bằng cách ghép tên cột (chữ cái) đứng trước và số thứ tự hàng đứng sau: D7.", "keyPoint": "Quy tắc viết địa chỉ ô: <Tên cột><Số hàng> (không có dấu cách hay dấu gạch ngang ở giữa).", "commonMistake": "Viết ngược số hàng trước tên cột (7D) hoặc thêm dấu hai chấm (D:7).", "remedy": "Luôn đọc tên cột bằng chữ trước rồi mới đến số hàng (ví dụ: cột D, hàng 7 → D7)."}, {"id": "TN13", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Trong phần mềm bảng tính, địa chỉ của vùng dữ liệu từ ô B2 đến ô E6 được viết như thế nào?", "options": ["B2:E6.", "B2-E6.", "B2;E6.", "B2.E6."], "answer": 0, "explanation": "Địa chỉ vùng dữ liệu gồm địa chỉ ô góc trên bên trái và ô góc dưới bên phải, ngăn cách bởi dấu hai chấm (:).", "keyPoint": "Địa chỉ vùng dữ liệu luôn sử dụng dấu hai chấm (:) ở giữa hai ô góc (ví dụ: B2:E6).", "commonMistake": "Dùng dấu gạch ngang (-) hoặc dấu chấm phẩy (;) thay cho dấu hai chấm (:).", "remedy": "Nhớ: Dấu hai chấm (:) biểu thị cả một vùng liên tục; dấu phẩy/chấm phẩy chỉ liệt kê từng ô rời rạc."}, {"id": "TN14", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Khi nhập một công thức tính toán vào ô tính trong phần mềm bảng tính, kí tự bắt buộc phải gõ đầu tiên là gì?", "options": ["Dấu cộng +.", "Dấu bằng =.", "Dấu hai chấm :.", "Dấu ngoặc đơn (."], "answer": 1, "explanation": "Mọi công thức và hàm trong phần mềm bảng tính đều bắt buộc phải bắt đầu bằng dấu bằng (=).", "keyPoint": "Nếu thiếu dấu bằng (=) ở đầu, bảng tính sẽ hiểu nội dung nhập vào chỉ là văn bản thông thường và không tính toán.", "commonMistake": "Gõ thẳng biểu thức như 12+8 hoặc SUM(A1:A5) mà quên dấu bằng (=) ở phía trước.", "remedy": "Tạo thói quen luôn nhấn phím '=' đầu tiên mỗi khi muốn ô tính thực hiện phép tính."}, {"id": "TN15", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Hàm nào trong phần mềm bảng tính dùng để tính tổng các giá trị số trong một vùng dữ liệu?", "options": ["Hàm AVERAGE.", "Hàm COUNT.", "Hàm SUM.", "Hàm MAX."], "answer": 2, "explanation": "Hàm SUM dùng để tính tổng các giá trị số (ví dụ: =SUM(A1:A10)).", "keyPoint": "SUM = Tính tổng; AVERAGE = Trung bình cộng; MAX = Lớn nhất; MIN = Nhỏ nhất; COUNT = Đếm số.", "commonMistake": "Nhầm hàm SUM (tính tổng) với hàm COUNT (đếm số lượng ô có số).", "remedy": "Ghi nhớ nghĩa tiếng Anh: Sum là tổng, Count là đếm."}, {"id": "TN16", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Biết", "prompt": "Hàm nào trong phần mềm bảng tính dùng để tính trung bình cộng các giá trị số?", "options": ["Hàm SUM.", "Hàm MIN.", "Hàm COUNT.", "Hàm AVERAGE."], "answer": 3, "explanation": "Hàm AVERAGE dùng để tính trung bình cộng của các giá trị số trong danh sách tham số.", "keyPoint": "Hàm AVERAGE chỉ tính trung bình cộng trên các ô chứa dữ liệu kiểu số, tự động bỏ qua ô trống và ô chứa chữ.", "commonMistake": "Viết sai chính tả tên hàm thành AVERGE hoặc AVG.", "remedy": "Đọc kĩ từng chữ cái của tên hàm: A-V-E-R-A-G-E."}, {"id": "TN26", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Trong phần mềm bảng tính, nếu không thay đổi định dạng căn lề mặc định, dữ liệu kiểu số và dữ liệu kiểu văn bản được căn lề như thế nào?", "options": ["Dữ liệu số căn lề trái, dữ liệu văn bản căn lề phải.", "Dữ liệu số căn lề phải, dữ liệu văn bản căn lề trái.", "Cả dữ liệu số và dữ liệu văn bản đều tự động căn giữa.", "Cả dữ liệu số và dữ liệu văn bản đều tự động căn lề trái."], "answer": 1, "explanation": "Theo mặc định của phần mềm bảng tính, dữ liệu kiểu số tự động căn lề phải, còn dữ liệu kiểu văn bản tự động căn lề trái.", "keyPoint": "Số căn phải – Chữ căn trái (giúp dễ nhận biết nhanh xem dữ liệu số nhập vào có bị hiểu nhầm thành chữ hay không).", "commonMistake": "Nhớ ngược thành số căn trái, chữ căn phải.", "remedy": "Mẹo nhớ: Chữ viết từ TRÁI sang phải nên căn TRÁI; Số thẳng hàng đơn vị bên PHẢI nên căn PHẢI."}, {"id": "TN27", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Ưu điểm nổi bật nhất của việc sử dụng địa chỉ ô trong công thức bảng tính là gì?", "options": ["Công thức hiển thị ngắn gọn hơn và tự động đổi màu chữ sang màu đỏ.", "Không cần gõ dấu bằng ở đầu công thức mà phần mềm vẫn tính đúng.", "Giúp phần mềm tự động lưu tệp bảng tính lên mạng sau mỗi phép tính.", "Khi dữ liệu trong các ô tham chiếu thay đổi, kết quả tự động cập nhật lại."], "answer": 3, "explanation": "Khi dùng địa chỉ ô (ví dụ =A1+B1), mỗi khi giá trị tại A1 hoặc B1 thay đổi, kết quả công thức tự động tính lại mà không cần sửa công thức.", "keyPoint": "Tính toán tự động cập nhật khi dữ liệu nguồn thay đổi là ưu điểm vượt trội nhất của bảng tính điện tử.", "commonMistake": "Nhập số trực tiếp vào công thức thay vì bấm chọn địa chỉ ô.", "remedy": "Luôn dùng địa chỉ ô (như B3, C3) trong công thức thay vì gõ số cố định."}, {"id": "TN28", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Để tính giá trị biểu thức toán học ((12 + 8) × 3) / 2² trong phần mềm bảng tính, công thức viết đúng là gì?", "options": ["=(12+8)x3:2^2.", "(12+8)*3/2^2.", "=(12+8)*3/2^2.", "=12+8*3/2^2."], "answer": 2, "explanation": "Trong bảng tính, phép nhân dùng dấu *, phép chia dùng dấu /, phép lũy thừa dùng dấu ^, bắt đầu bằng dấu = và giữ ngoặc đơn (12+8).", "keyPoint": "Kí hiệu phép toán trong bảng tính: Cộng (+), Trừ (-), Nhân (*), Chia (/), Lũy thừa (^), Phần trăm (%).", "commonMistake": "Dùng chữ x cho phép nhân, dấu : cho phép chia hoặc quên dấu = và dấu ngoặc đơn.", "remedy": "Chuyển đổi đầy đủ kí hiệu toán học sang kí hiệu bảng tính: × → *, ÷ → /, lũy thừa → ^."}, {"id": "TN29", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Tại ô C2 có công thức =A2+B2. Khi sao chép công thức từ ô C2 xuống ô C5, công thức tại ô C5 sẽ tự động trở thành gì?", "options": ["=A2+B2.", "=A5+B5.", "=A3+B3.", "=C2+C5."], "answer": 1, "explanation": "Từ hàng 2 xuống hàng 5 là dịch chuyển xuống 3 hàng (cùng cột C), nên các địa chỉ hàng trong công thức tăng thêm 3 thành =A5+B5.", "keyPoint": "Khi sao chép công thức, địa chỉ tương đối tự động điều chỉnh theo vị trí hàng và cột mới.", "commonMistake": "Nghĩ rằng công thức giữ nguyên =A2+B2 hoặc chỉ tăng thêm 1 hàng thành =A3+B3.", "remedy": "Tính độ chênh lệch hàng: 5 - 2 = 3 hàng → cộng thêm 3 vào chỉ số hàng của A2 và B2."}, {"id": "TN30", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Cho vùng A1:A5 chứa các giá trị lần lượt là: 10, 8, Vắng, 7, 9. Kết quả của hàm =COUNT(A1:A5) là bao nhiêu?", "options": ["4.", "5.", "34.", "10."], "answer": 0, "explanation": "Hàm COUNT chỉ đếm số lượng các ô chứa dữ liệu kiểu số. Trong 5 ô có 4 ô chứa số (10, 8, 7, 9) và 1 ô chứa chữ ('Vắng') nên kết quả là 4.", "keyPoint": "Hàm COUNT chỉ đếm các ô chứa giá trị số, bỏ qua ô chứa văn bản và ô trống.", "commonMistake": "Đếm cả ô chứa chữ 'Vắng' nên chọn nhầm kết quả là 5, hoặc tính tổng các số nên chọn 34.", "remedy": "Phân biệt rõ: COUNT đếm ô số (ra 4), còn SUM mới cộng tổng các số (ra 34)."}, {"id": "TN31", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Trong bảng điểm lớp 7A, cột điểm Tin học nằm từ ô E3 đến ô E35. Để biết điểm số thấp nhất của lớp, giáo viên cần dùng công thức nào?", "options": ["=MAX(E3:E35).", "=AVERAGE(E3:E35).", "=COUNT(E3:E35).", "=MIN(E3:E35)."], "answer": 3, "explanation": "Hàm MIN tìm giá trị nhỏ nhất trong vùng dữ liệu, do đó =MIN(E3:E35) trả về điểm thấp nhất của lớp.", "keyPoint": "MIN tìm giá trị nhỏ nhất; MAX tìm giá trị lớn nhất.", "commonMistake": "Nhầm hàm MAX (lớn nhất) với hàm MIN (nhỏ nhất).", "remedy": "Ghi nhớ: Min = Minimum (tối thiểu/nhỏ nhất), Max = Maximum (tối đa/lớn nhất)."}, {"id": "TN32", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Hiểu", "prompt": "Sau khi nhập một số lớn hoặc công thức vào ô tính, ô đó hiển thị dãy kí tự ######. Nguyên nhân của hiện tượng này là gì?", "options": ["Công thức bị viết sai tên hàm nên phần mềm báo lỗi cú pháp.", "Máy tính bị nhiễm virus làm hỏng toàn bộ dữ liệu trong trang tính.", "Độ rộng của cột hiện tại quá hẹp không đủ hiển thị hết giá trị số.", "Phép tính trong công thức có chứa phép chia cho số không."], "answer": 2, "explanation": "Dãy kí tự ###### xuất hiện khi cột quá hẹp không đủ chỗ hiển thị hết các chữ số. Chỉ cần kéo rộng cột ra là số hiển thị bình thường.", "keyPoint": "###### không phải lỗi công thức mà là do độ rộng cột quá hẹp so với dữ liệu số.", "commonMistake": "Hoảng hốt tưởng công thức viết sai hoặc tệp bị hỏng nên xóa đi làm lại.", "remedy": "Nháy đúp chuột vào đường biên bên phải tiêu đề cột để cột tự động mở rộng vừa khít dữ liệu."}, {"id": "TN37", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Trong bảng tính, ô B3 lưu số lượng vở là 12, ô C3 lưu đơn giá một quyển vở là 8500. Để tính số tiền phải trả tại ô D3, công thức đúng và hợp lí nhất là gì?", "options": ["=B3*C3.", "=12*8500.", "=SUM(B3,C3).", "=B3+C3."], "answer": 0, "explanation": "Thành tiền = Số lượng × Đơn giá, sử dụng địa chỉ ô =B3*C3 để kết quả tự động cập nhật nếu thay đổi số lượng hoặc đơn giá.", "keyPoint": "Luôn ưu tiên công thức dùng địa chỉ ô (=B3*C3) thay vì nhập số trực tiếp (=12*8500).", "commonMistake": "Chọn =12*8500 (tính ra kết quả đúng nhưng không tự động cập nhật khi dữ liệu ô B3, C3 thay đổi).", "remedy": "Khi câu hỏi yêu cầu 'đúng và hợp lí nhất' trong bảng tính, luôn chọn phương án dùng địa chỉ ô."}, {"id": "TN38", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Bảng điểm của bạn Lan có điểm kiểm tra thường xuyên ở ô C4, điểm giữa kì ở ô D4 (hệ số 2) và điểm cuối kì ở ô E4 (hệ số 3). Công thức tính điểm trung bình môn của Lan tại ô F4 là gì?", "options": ["=(C4+D4+E4)/3.", "=C4+D4*2+E4*3/6.", "=(C4+D4*2+E4*3)/6.", "=AVERAGE(C4:E4)*6."], "answer": 2, "explanation": "Tổng hệ số là 1 + 2 + 3 = 6. Phải đặt tổng điểm có hệ số trong dấu ngoặc đơn =(C4+D4*2+E4*3)/6 để thực hiện phép cộng trước rồi mới chia cho 6.", "keyPoint": "Thứ tự ưu tiên phép toán trong bảng tính giống toán học: Nhân/Chia thực hiện trước Cộng/Trừ.", "commonMistake": "Quên dấu ngoặc đơn viết thành =C4+D4*2+E4*3/6 khiến máy chỉ chia E4*3 cho 6.", "remedy": "Khi tính trung bình cộng có hệ số, luôn bao ngoặc đơn toàn bộ phần tử số trước khi chia cho tổng hệ số."}, {"id": "TN39", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Trong bảng theo dõi số cây xanh trồng được của 4 tổ nằm tại các ô B2, B3, B4, B5 lần lượt là 15, 20, 18, 27. Nếu gõ công thức =MAX(B2:B5)-MIN(B2:B5) vào ô B6 thì kết quả nhận được là bao nhiêu?", "options": ["80.", "20.", "15.", "12."], "answer": 3, "explanation": "MAX(B2:B5) tìm số lớn nhất là 27; MIN(B2:B5) tìm số nhỏ nhất là 15. Hiệu của chúng là 27 - 15 = 12.", "keyPoint": "Có thể kết hợp nhiều hàm trong cùng một công thức thông qua các phép toán số học.", "commonMistake": "Tính nhầm tổng các số (80) hoặc quên trừ đi giá trị nhỏ nhất.", "remedy": "Tính riêng từng hàm trước: MAX = 27, MIN = 15 → lấy 27 - 15 = 12."}, {"id": "TN40", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "mcq", "typeLabel": "Trắc nghiệm 4 lựa chọn", "level": "Vận dụng", "prompt": "Bạn Nam muốn tính trung bình cộng các giá trị trong vùng B2:B6 nên đã gõ công thức =AVERAGE(B2;B6). Vì sao kết quả của Nam bị sai so với yêu cầu?", "options": ["Tên hàm AVERAGE bị viết sai chính tả nên phần mềm không hiểu.", "Dấu ; chỉ tính trung bình của hai ô B2 và B6, muốn tính cả vùng phải dùng dấu : (B2:B6).", "Hàm AVERAGE không được phép chứa địa chỉ ô mà chỉ được nhập trực tiếp các con số.", "Thiếu dấu ngoặc kép bao quanh vùng dữ liệu B2:B6 ở bên trong dấu ngoặc đơn."], "answer": 1, "explanation": "Dấu chấm phẩy (;) ngăn cách các đối số rời rạc nên =AVERAGE(B2;B6) chỉ tính trung bình của 2 ô B2 và B6, bỏ qua B3, B4, B5.", "keyPoint": "B2:B6 là cả vùng 5 ô (B2, B3, B4, B5, B6); còn B2;B6 chỉ gồm 2 ô B2 và B6.", "commonMistake": "Nhầm lẫn giữa dấu hai chấm (:) và dấu chấm phẩy (;) khi viết địa chỉ vùng.", "remedy": "Kiểm tra kĩ dấu phân cách trong hàm: Cả vùng liên tục luôn dùng dấu hai chấm (:)."}, {"id": "TL07", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "fill", "typeLabel": "Tự luận – Địa chỉ ô & vùng", "level": "Biết", "prompt": "Câu tự luận 7: Hãy viết ví dụ minh họa chuẩn cho địa chỉ một ô tính nằm ở cột B, hàng 5 và địa chỉ một vùng dữ liệu từ ô A2 đến ô D10 trong phần mềm bảng tính:", "fields": [{"label": "a) Địa chỉ ô tính nằm ở cột B, hàng 5:", "placeholder": "Nhập địa chỉ ô...", "accepted": ["B5"]}, {"label": "b) Địa chỉ vùng dữ liệu từ ô A2 đến ô D10:", "placeholder": "Nhập địa chỉ vùng...", "accepted": ["A2:D10"]}], "modelAnswer": "• Địa chỉ ô tính: Ghép tên cột đứng trước, số thứ tự hàng đứng sau (Ví dụ: B5, C12).\n• Địa chỉ vùng dữ liệu: Địa chỉ ô góc trên bên trái và ô góc dưới bên phải, ngăn cách bằng dấu hai chấm : (Ví dụ: A2:D10).", "explanation": "Địa chỉ ô ghép tên cột trước số hàng (B5); địa chỉ vùng ngăn cách ô góc trên bên trái và ô góc dưới bên phải bằng dấu hai chấm (A2:D10).", "keyPoint": "Ô tính: <Cột><Hàng> (B5); Vùng dữ liệu: <Ô đầu>:<Ô cuối> (A2:D10).", "commonMistake": "Viết ngược 5B hoặc dùng dấu gạch ngang A2-D10.", "remedy": "Luôn dùng dấu hai chấm (:) cho địa chỉ vùng dữ liệu."}, {"id": "TL08", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "match", "typeLabel": "Tự luận – Ghép hàm với chức năng", "level": "Biết", "prompt": "Câu tự luận 8: Nêu cú pháp chung =Tên_hàm(các_tham_số) và nối 5 hàm cơ bản ở cột A với đúng chức năng tương ứng ở cột B:", "pairs": [{"left": "Hàm SUM(...)", "right": "Tính tổng các giá trị số"}, {"left": "Hàm AVERAGE(...)", "right": "Tính trung bình cộng các giá trị số"}, {"left": "Hàm MAX(...)", "right": "Tìm giá trị lớn nhất"}, {"left": "Hàm MIN(...)", "right": "Tìm giá trị nhỏ nhất"}, {"left": "Hàm COUNT(...)", "right": "Đếm số ô chứa dữ liệu kiểu số"}], "modelAnswer": "• Cú pháp chung: =Tên_hàm(các_tham_số) (ví dụ =SUM(A1:A5)).\n• Chức năng: SUM (tính tổng), AVERAGE (tính trung bình cộng), MAX (tìm giá trị lớn nhất), MIN (tìm giá trị nhỏ nhất), COUNT (đếm số ô chứa dữ liệu kiểu số).", "explanation": "5 hàm thống kê cơ bản trong chương trình Tin học 7 giúp xử lí nhanh các bài toán bảng điểm và thống kê số liệu.", "keyPoint": "Cú pháp chung của hàm luôn bắt đầu bằng dấu =, theo sau là tên hàm và cặp dấu ngoặc đơn chứa tham số.", "commonMistake": "Nhầm chức năng của COUNT (đếm ô số) với SUM (tính tổng).", "remedy": "Ghi nhớ ý nghĩa từ khóa tiếng Anh của từng hàm."}, {"id": "TL14", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "classify", "typeLabel": "Tự luận – Phân biệt kiểu dữ liệu", "level": "Hiểu", "prompt": "Câu tự luận 14: Em hãy phân loại các đặc điểm sau vào đúng 2 nhóm 'Dữ liệu kiểu số' và 'Dữ liệu kiểu văn bản' trong phần mềm bảng tính:", "groups": ["Dữ liệu kiểu số", "Dữ liệu kiểu văn bản"], "items": [{"text": "Mặc định tự động căn lề phải trong ô tính", "group": 0}, {"text": "Có thể tham gia trực tiếp vào các phép toán và hàm tính toán", "group": 0}, {"text": "Mặc định tự động căn lề trái trong ô tính", "group": 1}, {"text": "Không dùng để thực hiện các phép tính số học", "group": 1}], "modelAnswer": "• Dữ liệu kiểu số: Mặc định căn lề phải trong ô và có thể tham gia trực tiếp vào các phép toán, hàm tính toán.\n• Dữ liệu kiểu văn bản: Mặc định căn lề trái trong ô và không dùng để thực hiện phép tính số học.", "explanation": "Phần mềm bảng tính phân biệt rõ dữ liệu kiểu số (căn phải, tính toán được) và dữ liệu kiểu văn bản (căn trái, không tính toán số học).", "keyPoint": "Số căn lề phải và tính toán được; Văn bản căn lề trái và không tính toán số học.", "commonMistake": "Nhầm vị trí căn lề mặc định giữa số và chữ.", "remedy": "Quan sát bất kì bảng điểm Excel nào: Cột Họ tên luôn nằm sát lề trái, còn cột Điểm luôn nằm sát lề phải."}, {"id": "TL15", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "short_essay", "typeLabel": "Tự luận – Giải thích & Lấy ví dụ", "level": "Hiểu", "prompt": "Câu tự luận 15: Giải thích ưu điểm của việc sử dụng địa chỉ ô thay vì nhập trực tiếp giá trị số trong công thức bảng tính. Cho một ví dụ minh họa.", "subPrompts": [{"label": "1. Giải thích ưu điểm của việc sử dụng địa chỉ ô trong công thức:", "placeholder": "Ví dụ: Khi dữ liệu trong các ô nguồn thay đổi, kết quả công thức tự động cập nhật lại...", "keywords": [["tự động", "cập nhật", "thay đổi", "sao chép"]], "sample": "Khi dữ liệu trong các ô nguồn thay đổi, kết quả công thức tự động cập nhật chính xác mà không cần sửa lại công thức; dễ dàng sao chép công thức sang nhiều ô khác."}, {"label": "2. Viết một ví dụ minh họa cụ thể (gồm công thức có dấu =):", "placeholder": "Ví dụ: Tại ô C1 nhập =A1+B1 thay vì =5+10...", "keywords": [["="]], "sample": "Ví dụ: Tại ô C1 nhập =A1+B1 thay vì =5+10. Khi sửa A1 từ 5 thành 8, ô C1 tự động đổi từ 15 thành 18."}], "modelAnswer": "• Ưu điểm: Khi dữ liệu trong các ô nguồn thay đổi, kết quả công thức tự động cập nhật chính xác mà không cần sửa lại công thức; dễ dàng sao chép công thức sang nhiều ô khác.\n• Ví dụ: Tại ô C1 nhập =A1+B1 thay vì =5+10. Khi sửa A1 từ 5 thành 8, ô C1 tự động đổi từ 15 thành 18.", "explanation": "Dùng địa chỉ ô giúp tính toán động (tự động cập nhật khi sửa dữ liệu gốc) và sao chép công thức hàng loạt nhanh chóng.", "keyPoint": "Tự động cập nhật kết quả + Dễ sao chép công thức.", "commonMistake": "Nêu được ưu điểm nhưng quên viết ví dụ minh họa có công thức cụ thể.", "remedy": "Luôn kèm một công thức đơn giản như =A1+B1 hoặc =B2*C2 để minh họa rõ ràng."}, {"id": "TL16", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "short_essay", "typeLabel": "Tự luận – Giải thích hiện tượng bảng tính", "level": "Hiểu", "prompt": "Câu tự luận 16: Giải thích điều gì xảy ra khi sao chép công thức =B2*C2 từ ô D2 sang ô D5. Hiện tượng ô tính hiển thị dãy kí tự ###### có nguyên nhân từ đâu và cách khắc phục như thế nào?", "subPrompts": [{"label": "1. Khi sao chép công thức =B2*C2 từ ô D2 sang ô D5, công thức trở thành gì và vì sao?", "placeholder": "Ví dụ: Công thức tại D5 trở thành =B5*C5 vì địa chỉ tương đối tự động tăng thêm 3 hàng...", "keywords": [["=b5*c5", "b5*c5"]], "sample": "Khi sao chép công thức =B2*C2 từ ô D2 xuống ô D5 (dịch xuống 3 hàng), địa chỉ tương đối tự động thay đổi theo, công thức tại D5 trở thành =B5*C5."}, {"label": "2. Nguyên nhân và cách khắc phục hiện tượng ######:", "placeholder": "Ví dụ: Do độ rộng cột quá hẹp; khắc phục bằng cách kéo rộng cột...", "keywords": [["hẹp", "rộng", "cột"]], "sample": "Hiện tượng ###### xảy ra do độ rộng cột quá hẹp không đủ hiển thị hết các chữ số. Cách khắc phục: Kéo rộng đường biên phải của tiêu đề cột hoặc nháy đúp chuột vào đường biên phải tiêu đề cột."}], "modelAnswer": "• Khi sao chép công thức =B2*C2 từ ô D2 xuống ô D5 (dịch xuống 3 hàng), địa chỉ tương đối tự động thay đổi theo, công thức tại D5 trở thành =B5*C5.\n• Hiện tượng ###### xảy ra do độ rộng cột quá hẹp không đủ hiển thị hết các chữ số. Cách khắc phục: Kéo rộng đường biên phải của tiêu đề cột hoặc nháy đúp chuột vào đường biên phải tiêu đề cột để tự động điều chỉnh độ rộng.", "explanation": "Nắm vững quy tắc địa chỉ tương đối khi sao chép công thức và cách xử lí hiển thị khi độ rộng cột nhỏ hơn độ dài số.", "keyPoint": "D2 → D5 tăng 3 hàng nên =B2*C2 thành =B5*C5; lỗi ###### xử lí bằng cách mở rộng cột.", "commonMistake": "Viết nhầm công thức mới thành =B3*C3 hoặc nhầm ###### là lỗi sai công thức.", "remedy": "Đếm đúng số hàng dịch chuyển (5 - 2 = 3) và nhớ ###### chỉ là do cột hẹp."}, {"id": "TL19", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "fill", "typeLabel": "Tự luận – Bài tập tính chi phí bảng tính", "level": "Vận dụng", "prompt": "Câu tự luận 19: Bảng theo dõi chi phí tổ 1: Vở viết (B2=20, C2=8000), Bút bi (B3=15, C3=5000), Thước kẻ (B4=10, C4=6000). Hãy viết công thức dùng địa chỉ ô tính Thành tiền ở D2, D3, D4, hàm tính Tổng tiền ở D5 và nêu kết quả tổng tiền:", "fields": [{"label": "a) Công thức tính Thành tiền tại ô D2:", "placeholder": "=...", "accepted": ["=B2*C2", "=C2*B2"]}, {"label": "b) Công thức tính Thành tiền tại ô D3:", "placeholder": "=...", "accepted": ["=B3*C3", "=C3*B3"]}, {"label": "c) Công thức tính Thành tiền tại ô D4:", "placeholder": "=...", "accepted": ["=B4*C4", "=C4*B4"]}, {"label": "d) Hàm tính Tổng số tiền tại ô D5:", "placeholder": "=SUM(...)", "accepted": ["=SUM(D2:D4)"]}, {"label": "e) Kết quả Tổng số tiền tại ô D5 (nhập số):", "placeholder": "Ví dụ: 295000", "accepted": ["295000", "295.000", "295,000"]}], "modelAnswer": "• Ô D2: =B2*C2 → Kết quả: 160000\n• Ô D3: =B3*C3 → Kết quả: 75000\n• Ô D4: =B4*C4 → Kết quả: 60000\n• Ô D5: =SUM(D2:D4) → Kết quả: 295000", "explanation": "D2 = 20 × 8000 = 160000; D3 = 15 × 5000 = 75000; D4 = 10 × 6000 = 60000. Tổng tiền D5 = SUM(D2:D4) = 160000 + 75000 + 60000 = 295000.", "keyPoint": "Thành tiền từng dòng dùng phép nhân (=B2*C2), tổng cộng cả cột dùng hàm =SUM(D2:D4).", "commonMistake": "Tính nhầm 15 × 5000 = 7500 hoặc quên dấu = ở đầu hàm SUM.", "remedy": "Nhân cẩn thận từng hàng rồi cộng lần lượt ba kết quả thành tiền."}, {"id": "TL20", "station": 4, "topic": "Chủ đề 4: Bảng tính điện tử", "type": "fill", "typeLabel": "Tự luận – Thực hành 5 hàm thống kê", "level": "Vận dụng", "prompt": "Câu tự luận 20: Bảng điểm Tin học của 5 học sinh tổ 2 nằm trong vùng C3:C7 lần lượt là: 8, 9.5, 7, 8.5, 10. Hãy viết hàm thích hợp và tính kết quả cụ thể cho từng yêu cầu:", "fields": [{"label": "a) Hàm tính tổng điểm của tổ:", "placeholder": "=...", "accepted": ["=SUM(C3:C7)"]}, {"label": "   → Kết quả tổng điểm:", "placeholder": "Nhập số...", "accepted": ["43"]}, {"label": "b) Hàm tính điểm trung bình của tổ:", "placeholder": "=...", "accepted": ["=AVERAGE(C3:C7)"]}, {"label": "   → Kết quả điểm trung bình:", "placeholder": "Nhập số...", "accepted": ["8.6", "8,6"]}, {"label": "c) Hàm tìm điểm cao nhất (kết quả = 10):", "placeholder": "=...", "accepted": ["=MAX(C3:C7)"]}, {"label": "d) Hàm tìm điểm thấp nhất (kết quả = 7):", "placeholder": "=...", "accepted": ["=MIN(C3:C7)"]}, {"label": "e) Hàm đếm số học sinh đã có điểm (kết quả = 5):", "placeholder": "=...", "accepted": ["=COUNT(C3:C7)"]}], "modelAnswer": "• a) Tổng điểm: =SUM(C3:C7) → Kết quả: 43\n• b) Điểm trung bình: =AVERAGE(C3:C7) → Kết quả: 8.6\n• c) Điểm cao nhất: =MAX(C3:C7) → Kết quả: 10\n• d) Điểm thấp nhất: =MIN(C3:C7) → Kết quả: 7\n• e) Số học sinh có điểm: =COUNT(C3:C7) → Kết quả: 5", "explanation": "Tổng = 8 + 9.5 + 7 + 8.5 + 10 = 43. Trung bình = 43 / 5 = 8.6. Cao nhất = 10, thấp nhất = 7, số học sinh có điểm = 5.", "keyPoint": "Vận dụng thành thạo 5 hàm SUM, AVERAGE, MAX, MIN, COUNT trên cùng một vùng dữ liệu C3:C7.", "commonMistake": "Chia nhầm 43 / 5 thành 8.5 hoặc viết sai tên hàm AVERAGE.", "remedy": "Kiểm tra lại phép chia: 43 : 5 = 8 dư 3 → 8,6."}];
+
+const STATIONS = [
+  {
+    id: 1,
+    name: "Trạm 1: Thành Phố Phần Cứng & Hệ Điều Hành",
+    topic: "Chủ đề 1: Máy tính và cộng đồng",
+    desc: "Phân biệt thiết bị vào/ra, kết nối an toàn, vai trò hệ điều hành và phần mềm ứng dụng.",
+    color: "#e0f2fe",
+    icon: "🖥️"
+  },
+  {
+    id: 2,
+    name: "Trạm 2: Kho Lưu Trữ Đám Mây Bí Ẩn",
+    topic: "Chủ đề 2: Tổ chức lưu trữ dữ liệu",
+    desc: "Định dạng phần mở rộng tệp, đặt tên khoa học, cây thư mục và sao lưu dữ liệu an toàn.",
+    color: "#fef9c3",
+    icon: "🗂️"
+  },
+  {
+    id: 3,
+    name: "Trạm 3: Pháo Đài Văn Hóa Số An Toàn",
+    topic: "Chủ đề 3: Văn hóa & An toàn số",
+    desc: "Chức năng mạng xã hội, giao tiếp văn minh, phòng tránh tin giả, lừa đảo và bắt nạt mạng.",
+    color: "#dcfce7",
+    icon: "🛡️"
+  },
+  {
+    id: 4,
+    name: "Trạm 4: Thung Lũng Bảng Tính Thông Minh",
+    topic: "Chủ đề 4: Bảng tính điện tử",
+    desc: "Địa chỉ ô/vùng, công thức toán học, sao chép địa chỉ tương đối và 5 hàm SUM, AVERAGE, MAX, MIN, COUNT.",
+    color: "#f3e8ff",
+    icon: "📊"
+  }
+];
+
+const CHARACTERS = [
+  { id: "c1", name: "Thám tử số", desc: "Tinh mắt soi từng dấu chấm, địa chỉ ô.", bg: "#bae6fd", symbol: "🕵️" },
+  { id: "c2", name: "Chú mèo công nghệ", desc: "Nhanh nhẹn vượt qua mọi bẫy tin giả.", bg: "#fde68a", symbol: "🐱" },
+  { id: "c3", name: "Nhà khoa học trẻ", desc: "Phân tích logic phần cứng và phần mềm.", bg: "#bbf7d0", symbol: "🔬" },
+  { id: "c4", name: "Siêu nhân tri thức", desc: "Bản lĩnh chinh phục đủ 60 thử thách.", bg: "#fecaca", symbol: "🦸" },
+  { id: "c5", name: "Nhà thám hiểm không gian", desc: "Khám phá kho lưu trữ đám mây vô tận.", bg: "#ddd6fe", symbol: "🚀" },
+  { id: "c6", name: "Robot thông minh", desc: "Tính toán siêu tốc với hàm SUM, AVERAGE.", bg: "#fed7aa", symbol: "🤖" },
+  { id: "c7", name: "Chiến binh ánh sáng", desc: "Bảo vệ an toàn thông tin trên mạng.", bg: "#fef08a", symbol: "⚔️" },
+  { id: "c8", name: "Phù thủy thuật toán", desc: "Biến hóa công thức bảng tính chính xác.", bg: "#e9d5ff", symbol: "🧙" },
+  { id: "c9", name: "Hacker mũ trắng", desc: "Chuyên gia phát hiện lừa đảo trực tuyến.", bg: "#cbd5e1", symbol: "🧑‍💻" },
+  { id: "c10", name: "Nhà sáng chế tương lai", desc: "Sắp xếp cây thư mục khoa học, gọn gàng.", bg: "#a7f3d0", symbol: "💡" }
+];
+
+const SHOP_ITEMS = [
+  { id: "hint", name: "📜 Cuộn gợi ý", price: 30, max: 5, desc: "Mở gợi ý hướng giải cho câu hỏi hiện tại (không làm lộ đáp án)." },
+  { id: "fifty", name: "✂️ Kéo 50:50", price: 40, max: 5, desc: "Loại bỏ 2 phương án sai trong câu trắc nghiệm 4 lựa chọn." },
+  { id: "skip", name: "👟 Giày bỏ qua", price: 50, max: 3, desc: "Bỏ qua câu hỏi khó mà không mất tim (tự lưu vào Kho ôn tập)." },
+  { id: "heart", name: "❤️ Bình hồi máu", price: 60, max: 5, desc: "Hồi ngay +1 tim sinh mạng (tối đa 5 tim)." }
+];
+
+let state = null;
+let selectedCharId = "c1";
+let currentStationId = 1;
+let stationQueue = [];
+let queuePos = 0;
+let currentQuestion = null;
+let questionAnswered = false;
+let mcqSelection = null;
+let classifySelection = {};
+let matchLeftSelected = null;
+let matchPairs = {};
+let orderList = [];
+let soundEnabled = true;
+let audioCtx = null;
+let teacherRecords = [];
+let currentTeacherTab = 1;
+
+function fnv1aHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+function getConfig() {
+  try {
+    const raw = localStorage.getItem(CONFIG_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    webappUrl: DEFAULT_WEBAPP_URL,
+    pinHash: DEFAULT_PIN_HASH,
+    classSizes: { "7A": 35, "7B": 35, "7C": 35, "7D": 35 }
+  };
+}
+
+function saveConfig(cfg) {
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+}
+
+function getWebAppUrl() {
+  const cfg = getConfig();
+  return (cfg.webappUrl && cfg.webappUrl.trim()) ? cfg.webappUrl.trim() : DEFAULT_WEBAPP_URL.trim();
+}
+
+// ==================== ÂM THANH WEB AUDIO API ====================
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === "ok") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    } else if (type === "err") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(175, now + 0.15);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      osc.start(now);
+      osc.stop(now + 0.34);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("btn-sound").textContent = soundEnabled ? "🔊 Âm thanh" : "🔇 Tắt tiếng";
+}
+
+// ==================== QUẢN LÝ MÀN HÌNH & HỒ SƠ ====================
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const hud = document.getElementById("global-hud");
+  if (state && ["screen-map", "screen-quiz", "screen-vault", "screen-summary"].includes(id)) {
+    hud.style.display = "flex";
+    updateHud();
+  } else {
+    hud.style.display = "none";
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderCharacterSelector() {
+  const wrap = document.getElementById("character-list");
+  wrap.innerHTML = CHARACTERS.map(c => `
+    <div class="char-card ${selectedCharId === c.id ? "selected" : ""}" onclick="selectCharacter('${c.id}')">
+      <div class="char-avatar" style="background:${c.bg}; border:3px solid #0f172a; border-radius:50%; font-size:34px;">${c.symbol}</div>
+      <div style="font-weight:bold; font-size:18px;">${c.name}</div>
+      <div style="font-size:15px; color:#475569;">${c.desc}</div>
+    </div>
+  `).join("");
+}
+
+function selectCharacter(id) {
+  selectedCharId = id;
+  renderCharacterSelector();
+}
+
+function toggleCustomClass() {
+  const val = document.getElementById("inp-class").value;
+  document.getElementById("inp-class-custom").style.display = (val === "OTHER") ? "block" : "none";
+}
+
+function goProfile() {
+  if (state && state.name && !state.isFinished) {
+    if (!confirm("Em đang có một hành trình chưa hoàn thành của " + state.name + ". Nếu tạo hồ sơ mới, tiến trình cũ trên máy này sẽ được thay thế. Em vẫn muốn tạo mới chứ?")) {
+      continueSavedGame();
+      return;
+    }
+  }
+  renderCharacterSelector();
+  showScreen("screen-profile");
+}
+
+function confirmProfile() {
+  const name = document.getElementById("inp-name").value.trim();
+  let cls = document.getElementById("inp-class").value;
+  if (cls === "OTHER") cls = document.getElementById("inp-class-custom").value.trim().toUpperCase();
+  const code = document.getElementById("inp-code").value.trim();
+  if (!name) { alert("Em hãy nhập Họ và tên trước khi bắt đầu nhé!"); return; }
+  if (!cls) { alert("Em hãy chọn hoặc nhập tên Lớp của mình nhé!"); return; }
+
+  const charObj = CHARACTERS.find(c => c.id === selectedCharId) || CHARACTERS[0];
+  state = {
+    sessionId: "TIN7_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+    khoi: KHOI_HOC,
+    studentCode: code,
+    name: name,
+    className: cls,
+    character: charObj.name,
+    characterId: charObj.id,
+    startTime: new Date().toISOString(),
+    endTime: "",
+    hearts: 5,
+    gold: 20,
+    xp: 0,
+    score: 0,
+    inventory: { hint: 1, fifty: 1, skip: 0 },
+    answered: {}, // qId -> { correct, userAnswerText, skipped, timestamp }
+    vaultIds: [],
+    stationStars: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    stationCompleted: { 1: false, 2: false, 3: false, 4: false },
+    isFinished: false,
+    synced: false
+  };
+  saveState();
+  renderMap();
+  showScreen("screen-map");
+}
+
+function continueSavedGame() {
+  if (!state) return;
+  renderMap();
+  showScreen("screen-map");
+}
+
+function saveState() {
+  if (!state) return;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  saveRecordToLocalArchive();
+}
+
+function getComputedStats() {
+  const ansEntries = Object.entries(state.answered || {});
+  const totalAnswered = ansEntries.length;
+  const correctCount = ansEntries.filter(([, v]) => v.correct).length;
+  const wrongCount = totalAnswered - correctCount;
+  const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+  const totalStars = Object.values(state.stationStars || {}).reduce((a, b) => a + b, 0);
+  const completedStations = Object.values(state.stationCompleted || {}).filter(Boolean).length;
+  const level = Math.floor((state.xp || 0) / 100) + 1;
+  const title = getTitleByProgress(correctCount, completedStations);
+  return { totalAnswered, correctCount, wrongCount, accuracy, totalStars, completedStations, level, title };
+}
+
+function getTitleByProgress(correctCount, completedStations) {
+  if (completedStations === 4 && correctCount >= 52) return "Bậc thầy Chinh phục Đảo Tri Thức Số";
+  if (completedStations === 4) return "Hiệp sĩ An toàn & Bảng tính Thông minh";
+  if (correctCount >= 35) return "Chuyên gia Tin học 7";
+  if (correctCount >= 20) return "Chiến binh Kiến thức";
+  if (correctCount >= 10) return "Nhà Khám phá Số";
+  return "Tập sự Tri thức";
+}
+
+function updateHud() {
+  if (!state) return;
+  const c = CHARACTERS.find(x => x.id === state.characterId) || CHARACTERS[0];
+  const st = getComputedStats();
+  document.getElementById("hud-avatar").innerHTML = `<div style="width:42px;height:42px;border-radius:50%;background:${c.bg};border:2px solid #0f172a;display:flex;align-items:center;justify-content:center;font-size:24px;">${c.symbol}</div>`;
+  document.getElementById("hud-name").textContent = state.name;
+  document.getElementById("hud-class").textContent = state.className;
+  document.getElementById("hud-title").textContent = st.title;
+  document.getElementById("hud-hearts").textContent = state.hearts;
+  document.getElementById("hud-gold").textContent = state.gold;
+  document.getElementById("hud-stars").textContent = st.totalStars;
+  document.getElementById("hud-level").textContent = st.level;
+  document.getElementById("hud-xp-fill").style.width = ((state.xp || 0) % 100) + "%";
+  document.getElementById("hud-vault-count").textContent = (state.vaultIds || []).length;
+  const homeVault = document.getElementById("home-vault-count");
+  if (homeVault) homeVault.textContent = (state.vaultIds || []).length;
+}
+
+// ==================== BẢN ĐỒ & MỞ KHÓA TRẠM ====================
+function isStationUnlocked(stationId) {
+  if (stationId === 1) return true;
+  const prevQs = QUESTIONS.filter(q => q.station === stationId - 1);
+  const prevCorrect = prevQs.filter(q => state.answered[q.id] && state.answered[q.id].correct).length;
+  const req = Math.ceil(prevQs.length * 0.6);
+  return prevCorrect >= req;
+}
+
+function renderMap() {
+  updateHud();
+  const wrap = document.getElementById("station-list");
+  wrap.innerHTML = STATIONS.map(st => {
+    const qs = QUESTIONS.filter(q => q.station === st.id);
+    const mcqNum = qs.filter(q => q.type === "mcq").length;
+    const essayNum = qs.length - mcqNum;
+    const doneNum = qs.filter(q => state.answered[q.id]).length;
+    const correctNum = qs.filter(q => state.answered[q.id] && state.answered[q.id].correct).length;
+    const reqNum = Math.ceil(qs.length * 0.6);
+    const unlocked = isStationUnlocked(st.id);
+
+    // Tính sao trạm
+    let stars = 0;
+    const ratio = qs.length > 0 ? correctNum / qs.length : 0;
+    if (ratio >= 0.9) stars = 3;
+    else if (ratio >= 0.75) stars = 2;
+    else if (ratio >= 0.6) stars = 1;
+    state.stationStars[st.id] = stars;
+    state.stationCompleted[st.id] = (doneNum === qs.length && correctNum >= reqNum);
+
+    const statusBadge = !unlocked
+      ? `<span class="badge" style="background:#cbd5e1;">🔒 Chưa mở khóa (Cần đạt ≥ ${Math.ceil(QUESTIONS.filter(q=>q.station===st.id-1).length*0.6)} câu đúng trạm trước)</span>`
+      : (state.stationCompleted[st.id]
+        ? `<span class="badge" style="background:#bbf7d0;">✅ Đã hoàn thành</span>`
+        : `<span class="badge" style="background:#fef08a;">🧭 Đang thực hiện (${doneNum}/${qs.length})</span>`);
+
+    return `
+      <div class="station-card ${!unlocked ? "locked" : (state.stationCompleted[st.id] ? "completed" : "")}" style="background:${unlocked ? st.color : "#e2e8f0"};">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:36px;">${st.icon}</span>
+            <span style="font-size:22px;">${"⭐".repeat(stars) + "☆".repeat(3 - stars)}</span>
+          </div>
+          <h3 style="margin:4px 0 8px;">${st.name}</h3>
+          <div style="margin-bottom:8px;">${statusBadge}</div>
+          <p style="font-size:17px; margin:6px 0;">${st.desc}</p>
+          <div style="font-size:16px; background:rgba(255,255,255,0.75); padding:8px; border-radius:10px; border:1px solid #94a3b8;">
+            • Tổng: <strong>${qs.length} câu</strong> (${mcqNum} Trắc nghiệm + ${essayNum} Tự luận)<br/>
+            • Đã làm đúng: <strong>${correctNum}/${qs.length}</strong> (Điều kiện qua trạm: ≥ ${reqNum} câu)
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          ${unlocked
+            ? `<button class="btn btn-primary" style="width:100%;" onclick="startStation(${st.id})">${doneNum > 0 ? "▶️ Tiếp tục / Luyện trạm" : "🚀 Khám phá trạm"}</button>`
+            : `<button class="btn btn-light" style="width:100%;" disabled>🔒 Hoàn thành trạm trước để mở</button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join("");
+  saveState();
+}
+
+// ==================== CỬA HÀNG VẬT PHẨM ====================
+function openShop() {
+  document.getElementById("shop-gold").textContent = state.gold;
+  const grid = document.getElementById("shop-items-grid");
+  grid.innerHTML = SHOP_ITEMS.map(item => {
+    const owned = item.id === "heart" ? state.hearts : (state.inventory[item.id] || 0);
+    return `
+      <div style="border:2px solid #0f172a; border-radius:14px; padding:12px; background:#f8fafc;">
+        <div style="font-weight:bold; font-size:19px;">${item.name}</div>
+        <div style="font-size:16px; color:#475569; margin:6px 0;">${item.desc}</div>
+        <div style="font-size:16px; margin-bottom:8px;">Hiện có: <strong>${owned}</strong> | Giá: <strong>${item.price} 🪙</strong></div>
+        <button class="btn btn-warning btn-sm" onclick="buyItem('${item.id}')">Mua vật phẩm</button>
+      </div>
+    `;
+  }).join("");
+  openModal("modal-shop");
+}
+
+function buyItem(itemId) {
+  const item = SHOP_ITEMS.find(x => x.id === itemId);
+  if (!item) return;
+  if (state.gold < item.price) {
+    alert("Em chưa đủ vàng để mua vật phẩm này. Hãy trả lời đúng thêm câu hỏi để tích lũy vàng nhé!");
+    return;
+  }
+  if (itemId === "heart") {
+    if (state.hearts >= 5) { alert("Số tim của em đang đầy tối đa (5/5) rồi!"); return; }
+    state.gold -= item.price;
+    state.hearts = Math.min(5, state.hearts + 1);
+  } else {
+    const cur = state.inventory[itemId] || 0;
+    if (cur >= item.max) { alert("Em đã mang tối đa số lượng vật phẩm này!"); return; }
+    state.gold -= item.price;
+    state.inventory[itemId] = cur + 1;
+  }
+  playTone("reward");
+  saveState();
+  updateHud();
+  openShop();
+}
+
+// ==================== THỰC HIỆN THỬ THÁCH (TRẮC NGHIỆM & TỰ LUẬN) ====================
+function startStation(stationId) {
+  if (state.hearts <= 0) {
+    alert("Em đã hết tim sinh mạng! Hãy vào Kho ôn tập sửa lại câu sai để hồi tim trước khi tiếp tục nhé.");
+    openVaultScreen();
+    return;
+  }
+  currentStationId = stationId;
+  const allQs = QUESTIONS.filter(q => q.station === stationId);
+  // Ưu tiên các câu chưa làm trước, nếu đã làm hết thì cho luyện lại toàn bộ trạm (không cộng trùng vàng/điểm)
+  const unanswered = allQs.filter(q => !state.answered[q.id]);
+  stationQueue = unanswered.length > 0 ? unanswered : allQs;
+  queuePos = 0;
+  showScreen("screen-quiz");
+  loadQuestion(stationQueue[queuePos]);
+}
+
+function loadQuestion(q) {
+  currentQuestion = q;
+  questionAnswered = false;
+  mcqSelection = null;
+  classifySelection = {};
+  matchLeftSelected = null;
+  matchPairs = {};
+  orderList = q.steps ? [...q.steps].sort(() => Math.random() - 0.5) : [];
+
+  const st = STATIONS.find(s => s.id === q.station);
+  document.getElementById("quiz-station-title").textContent = st ? st.name : ("Trạm " + q.station);
+  document.getElementById("quiz-idx").textContent = queuePos + 1;
+  document.getElementById("quiz-total").textContent = stationQueue.length;
+  document.getElementById("quiz-topic").textContent = q.topic;
+
+  const typeBadge = document.getElementById("quiz-type-badge");
+  typeBadge.textContent = q.typeLabel;
+  typeBadge.className = "badge " + (q.type === "mcq" ? "badge-mcq" : "badge-essay");
+
+  const lvlBadge = document.getElementById("quiz-level-badge");
+  lvlBadge.textContent = "Mức độ: " + q.level;
+  lvlBadge.className = "badge " + (q.level === "Biết" ? "badge-know" : (q.level === "Hiểu" ? "badge-understand" : "badge-apply"));
+
+  document.getElementById("hint-display").style.display = "none";
+  document.getElementById("feedback-area").innerHTML = "";
+  document.getElementById("btn-submit-answer").style.display = "inline-flex";
+  document.getElementById("btn-next-question").style.display = "none";
+
+  updateInventoryButtons();
+
+  const already = state.answered[q.id];
+  const repeatNote = already
+    ? `<div style="font-size:16px; color:#0369a1; margin-bottom:6px;">ℹ️ Câu này em đã từng làm trước đó (làm lại để củng cố kiến thức, không cộng trùng vàng/điểm).</div>`
+    : "";
+  document.getElementById("question-prompt").innerHTML = repeatNote + `[${q.id}] ${q.prompt}`;
+
+  const body = document.getElementById("question-body");
+  if (q.type === "mcq") {
+    const labels = ["A", "B", "C", "D"];
+    body.innerHTML = q.options.map((opt, idx) => `
+      <button id="opt-${idx}" class="option-btn" onclick="selectMcq(${idx})">
+        <strong>${labels[idx]}.</strong> <span>${opt}</span>
+      </button>
+    `).join("");
+  } else if (q.type === "classify") {
+    body.innerHTML = `
+      <div class="essay-box">
+        <div style="font-size:17px; margin-bottom:10px; color:#92400e;"><strong>Hướng dẫn:</strong> Bấm chọn nhóm phân loại phù hợp cho từng mục dưới đây:</div>
+        ${q.items.map((it, idx) => `
+          <div class="classify-item">
+            <div style="font-weight:bold; flex:1; min-width:200px;">${idx + 1}. ${it.text}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${q.groups.map((gName, gIdx) => `
+                <button type="button" id="cls-${idx}-${gIdx}" class="group-choice-btn" onclick="pickClassify(${idx}, ${gIdx})">${gName}</button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (q.type === "match") {
+    const rightShuffled = q.pairs.map((p, idx) => ({ text: p.right, origIdx: idx })).sort(() => Math.random() - 0.5);
+    window._currentMatchRight = rightShuffled;
+    body.innerHTML = `
+      <div class="essay-box">
+        <div style="font-size:17px; margin-bottom:10px; color:#92400e;"><strong>Hướng dẫn:</strong> Bấm chọn 1 ý ở <strong>Cột A</strong>, sau đó bấm chọn nội dung tương ứng ở <strong>Cột B</strong> để ghép đôi:</div>
+        <div class="match-grid">
+          <div>
+            <strong>CỘT A</strong>
+            ${q.pairs.map((p, idx) => `
+              <div id="mleft-${idx}" class="match-card" onclick="clickMatchLeft(${idx})">
+                <strong>${idx + 1}.</strong> ${p.left}
+                <div id="mleft-tag-${idx}" style="font-size:15px; color:#0369a1; font-weight:bold;"></div>
+              </div>
+            `).join("")}
+          </div>
+          <div>
+            <strong>CỘT B</strong>
+            ${rightShuffled.map((r, rPos) => `
+              <div id="mright-${rPos}" class="match-card" onclick="clickMatchRight(${rPos})">
+                <strong>${String.fromCharCode(65 + rPos)}.</strong> ${r.text}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (q.type === "order") {
+    renderOrderWidget();
+  } else if (q.type === "fill") {
+    body.innerHTML = `
+      <div class="essay-box">
+        <div style="font-size:17px; margin-bottom:10px; color:#92400e;"><strong>Hướng dẫn:</strong> Nhập chính xác công thức, địa chỉ hoặc giá trị vào từng ô (công thức bắt đầu bằng dấu <code>=</code>):</div>
+        ${q.fields.map((f, idx) => `
+          <div>
+            <label><strong>${f.label}</strong></label>
+            <input id="fill-inp-${idx}" class="input-field" type="text" placeholder="${f.placeholder}" autocomplete="off" />
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (q.type === "short_essay") {
+    body.innerHTML = `
+      <div class="essay-box">
+        <div style="font-size:17px; margin-bottom:10px; color:#92400e;"><strong>Hướng dẫn:</strong> Trình bày ngắn gọn, đầy đủ ý chính vào từng phần bên dưới:</div>
+        ${q.subPrompts.map((sp, idx) => `
+          <div>
+            <label><strong>${sp.label}</strong></label>
+            <textarea id="essay-inp-${idx}" class="textarea-field" placeholder="${sp.placeholder}"></textarea>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+}
+
+function updateInventoryButtons() {
+  document.getElementById("inv-hint").textContent = state.inventory.hint || 0;
+  document.getElementById("inv-fifty").textContent = state.inventory.fifty || 0;
+  document.getElementById("inv-skip").textContent = state.inventory.skip || 0;
+  document.getElementById("use-hint-btn").disabled = questionAnswered || (state.inventory.hint || 0) <= 0;
+  document.getElementById("use-fifty-btn").disabled = questionAnswered || (state.inventory.fifty || 0) <= 0 || currentQuestion.type !== "mcq";
+  document.getElementById("use-skip-btn").disabled = questionAnswered || (state.inventory.skip || 0) <= 0;
+}
+
+function useItem(type) {
+  if (questionAnswered) return;
+  if ((state.inventory[type] || 0) <= 0) return;
+  if (type === "hint") {
+    state.inventory.hint--;
+    const box = document.getElementById("hint-display");
+    box.style.display = "block";
+    box.innerHTML = `<strong>📜 Gợi ý tư duy:</strong> ${currentQuestion.keyPoint}`;
+  } else if (type === "fifty" && currentQuestion.type === "mcq") {
+    state.inventory.fifty--;
+    const wrongIndices = [0, 1, 2, 3].filter(i => i !== currentQuestion.answer).sort(() => Math.random() - 0.5).slice(0, 2);
+    wrongIndices.forEach(i => document.getElementById("opt-" + i).classList.add("eliminated"));
+  } else if (type === "skip") {
+    state.inventory.skip--;
+    if (!state.vaultIds.includes(currentQuestion.id)) state.vaultIds.push(currentQuestion.id);
+    saveState();
+    updateHud();
+    nextQuestion();
+    return;
+  }
+  saveState();
+  updateInventoryButtons();
+}
+
+// Widget handlers
+function selectMcq(idx) {
+  if (questionAnswered) return;
+  mcqSelection = idx;
+  document.querySelectorAll(".option-btn").forEach((el, i) => {
+    el.classList.toggle("selected", i === idx);
+  });
+}
+
+function pickClassify(itemIdx, groupIdx) {
+  if (questionAnswered) return;
+  classifySelection[itemIdx] = groupIdx;
+  currentQuestion.groups.forEach((_, g) => {
+    const btn = document.getElementById(`cls-${itemIdx}-${g}`);
+    if (btn) btn.classList.toggle("active", g === groupIdx);
+  });
+}
+
+function clickMatchLeft(lIdx) {
+  if (questionAnswered) return;
+  matchLeftSelected = lIdx;
+  currentQuestion.pairs.forEach((_, i) => {
+    document.getElementById("mleft-" + i).classList.toggle("active", i === lIdx);
+  });
+}
+
+function clickMatchRight(rPos) {
+  if (questionAnswered) return;
+  if (matchLeftSelected === null) {
+    alert("Em hãy bấm chọn 1 mục ở Cột A trước rồi mới chọn mục tương ứng ở Cột B nhé!");
+    return;
+  }
+  matchPairs[matchLeftSelected] = rPos;
+  const letter = String.fromCharCode(65 + rPos);
+  document.getElementById("mleft-tag-" + matchLeftSelected).textContent = "→ Đã nối với mục " + letter;
+  document.getElementById("mleft-" + matchLeftSelected).classList.add("paired");
+  document.getElementById("mleft-" + matchLeftSelected).classList.remove("active");
+  matchLeftSelected = null;
+}
+
+function renderOrderWidget() {
+  const body = document.getElementById("question-body");
+  body.innerHTML = `
+    <div class="essay-box">
+      <div style="font-size:17px; margin-bottom:10px; color:#92400e;"><strong>Hướng dẫn:</strong> Bấm nút <strong>⬆️ Lên</strong> hoặc <strong>⬇️ Xuống</strong> để sắp xếp các bước theo đúng trình tự từ trên xuống dưới:</div>
+      ${orderList.map((stepText, idx) => `
+        <div class="order-item">
+          <div><strong>Vị trí ${idx + 1}:</strong> ${stepText.replace(/^Bước \d+:\s*/i, "")}</div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-light btn-sm" onclick="moveOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆️ Lên</button>
+            <button type="button" class="btn btn-light btn-sm" onclick="moveOrder(${idx}, 1)" ${idx === orderList.length - 1 ? "disabled" : ""}>⬇️ Xuống</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function moveOrder(idx, dir) {
+  if (questionAnswered) return;
+  const target = idx + dir;
+  if (target < 0 || target >= orderList.length) return;
+  const tmp = orderList[idx];
+  orderList[idx] = orderList[target];
+  orderList[target] = tmp;
+  renderOrderWidget();
+}
+
+function normalizeFormula(s) {
+  return String(s || "").trim().toUpperCase().replace(/\s+/g, "").replace(/;/g, ":");
+}
+
+function submitCurrentAnswer() {
+  if (questionAnswered) return;
+  const q = currentQuestion;
+  let isCorrect = false;
+  let userAnswerSummary = "";
+  let correctAnswerSummary = "";
+
+  if (q.type === "mcq") {
+    if (mcqSelection === null) { alert("Em hãy chọn một phương án A, B, C hoặc D trước khi xác nhận!"); return; }
+    const labels = ["A", "B", "C", "D"];
+    isCorrect = (mcqSelection === q.answer);
+    userAnswerSummary = labels[mcqSelection] + ". " + q.options[mcqSelection];
+    correctAnswerSummary = labels[q.answer] + ". " + q.options[q.answer];
+    document.getElementById("opt-" + q.answer).classList.add("correct");
+    if (!isCorrect) document.getElementById("opt-" + mcqSelection).classList.add("wrong");
+  } else if (q.type === "classify") {
+    if (Object.keys(classifySelection).length < q.items.length) {
+      alert("Em hãy phân loại đầy đủ tất cả các mục trước khi xác nhận nhé!");
+      return;
+    }
+    let okCount = 0;
+    const uParts = [];
+    q.items.forEach((it, idx) => {
+      const chosen = classifySelection[idx];
+      if (chosen === it.group) okCount++;
+      uParts.push(`${it.text} → ${q.groups[chosen]}`);
+    });
+    isCorrect = (okCount === q.items.length);
+    userAnswerSummary = uParts.join("; ");
+    correctAnswerSummary = q.modelAnswer;
+  } else if (q.type === "match") {
+    if (Object.keys(matchPairs).length < q.pairs.length) {
+      alert("Em hãy ghép đôi đầy đủ tất cả các ý ở Cột A với Cột B nhé!");
+      return;
+    }
+    let okCount = 0;
+    const uParts = [];
+    q.pairs.forEach((p, idx) => {
+      const rPos = matchPairs[idx];
+      const chosenRight = window._currentMatchRight[rPos];
+      if (chosenRight && chosenRight.origIdx === idx) okCount++;
+      uParts.push(`${p.left} ⇔ ${chosenRight ? chosenRight.text : ""}`);
+    });
+    isCorrect = (okCount === q.pairs.length);
+    userAnswerSummary = uParts.join("; ");
+    correctAnswerSummary = q.modelAnswer;
+  } else if (q.type === "order") {
+    isCorrect = orderList.every((txt, idx) => txt === q.steps[idx]);
+    userAnswerSummary = orderList.map((t, i) => `(${i + 1}) ${t.replace(/^Bước \d+:\s*/i, "")}`).join(" → ");
+    correctAnswerSummary = q.modelAnswer;
+  } else if (q.type === "fill") {
+    let allFilled = true;
+    let okCount = 0;
+    const uParts = [];
+    q.fields.forEach((f, idx) => {
+      const val = document.getElementById("fill-inp-" + idx).value.trim();
+      if (!val) allFilled = false;
+      const normUser = normalizeFormula(val);
+      const matched = f.accepted.some(acc => normalizeFormula(acc) === normUser);
+      if (matched) okCount++;
+      uParts.push(`${f.label} ${val}`);
+    });
+    if (!allFilled) { alert("Em hãy điền đầy đủ các ô trả lời trước khi xác nhận nhé!"); return; }
+    isCorrect = (okCount === q.fields.length);
+    userAnswerSummary = uParts.join(" | ");
+    correctAnswerSummary = q.modelAnswer;
+  } else if (q.type === "short_essay") {
+    let allFilled = true;
+    let okParts = 0;
+    const uParts = [];
+    q.subPrompts.forEach((sp, idx) => {
+      const val = document.getElementById("essay-inp-" + idx).value.trim();
+      if (!val) allFilled = false;
+      const low = val.toLowerCase();
+      const hitAllGroups = sp.keywords.every(kwGroup => kwGroup.some(kw => low.includes(kw.toLowerCase())));
+      if (hitAllGroups && val.length >= 12) okParts++;
+      uParts.push(`${sp.label} ${val}`);
+    });
+    if (!allFilled) { alert("Em hãy viết câu trả lời cho tất cả các ý trước khi xác nhận nhé!"); return; }
+    isCorrect = (okParts === q.subPrompts.length);
+    userAnswerSummary = uParts.join(" | ");
+    correctAnswerSummary = q.modelAnswer;
+  }
+
+  questionAnswered = true;
+  updateInventoryButtons();
+  document.getElementById("btn-submit-answer").style.display = "none";
+  document.getElementById("btn-next-question").style.display = "inline-flex";
+
+  const firstTime = !state.answered[q.id];
+  if (firstTime) {
+    if (isCorrect) {
+      state.score += 10;
+      state.gold += 10;
+      state.xp += 20;
+      state.vaultIds = state.vaultIds.filter(id => id !== q.id);
+    } else {
+      state.hearts = Math.max(0, state.hearts - 1);
+      if (!state.vaultIds.includes(q.id)) state.vaultIds.push(q.id);
+    }
+  } else {
+    // Luyện lại câu đã làm: nếu trước đó sai mà nay đúng thì gỡ khỏi kho ôn tập
+    if (isCorrect) {
+      state.vaultIds = state.vaultIds.filter(id => id !== q.id);
+    } else if (!state.vaultIds.includes(q.id)) {
+      state.vaultIds.push(q.id);
+    }
+  }
+
+  // Cập nhật bản ghi câu hỏi (không ghi đè thành tích đúng lần đầu nếu đang luyện lại)
+  if (firstTime || isCorrect) {
+    state.answered[q.id] = {
+      correct: isCorrect,
+      userAnswerText: userAnswerSummary,
+      skipped: false,
+      timestamp: new Date().toISOString()
+    };
+  }
+
+  playTone(isCorrect ? "ok" : "err");
+  saveState();
+  updateHud();
+
+  const fb = document.getElementById("feedback-area");
+  if (isCorrect) {
+    fb.innerHTML = `
+      <div class="feedback-panel ok">
+        <div style="font-size:22px; font-weight:bold; color:#15803d; margin-bottom:8px;">
+          🎉 CHÍNH XÁC! ${firstTime ? "Em nhận được +10 điểm, +10 🪙 vàng và +20 XP!" : "Em đã củng cố vững vàng kiến thức câu này!"}
+        </div>
+        <div class="feedback-row"><strong>✅ Đáp án / Lời giải chuẩn:</strong><br/><span style="white-space:pre-line;">${correctAnswerSummary}</span></div>
+        <div class="feedback-row"><strong>💡 Giải thích:</strong> ${q.explanation}</div>
+        <div class="feedback-row"><strong>📌 Kiến thức trọng tâm cần ghi nhớ:</strong> ${q.keyPoint}</div>
+      </div>
+    `;
+  } else {
+    fb.innerHTML = `
+      <div class="feedback-panel err">
+        <div style="font-size:22px; font-weight:bold; color:#b91c1c; margin-bottom:8px;">
+          💪 CHƯA CHÍNH XÁC RỒI! Đừng lo, câu này đã được lưu vào Kho ôn tập để em luyện lại nhé!
+        </div>
+        <div class="feedback-row"><strong>📝 Câu trả lời của em:</strong> ${userAnswerSummary}</div>
+        <div class="feedback-row"><strong>✅ Đáp án / Bài giải chuẩn:</strong><br/><span style="white-space:pre-line;">${correctAnswerSummary}</span></div>
+        <div class="feedback-row"><strong>💡 Lời giải từng bước:</strong> ${q.explanation}</div>
+        <div class="feedback-row"><strong>⚠️ Bẫy kiến thức / Lỗi sai thường gặp:</strong> ${q.commonMistake}</div>
+        <div class="feedback-row"><strong>🛠️ Gợi ý khắc phục:</strong> ${q.remedy}</div>
+      </div>
+    `;
+  }
+
+  if (state.hearts <= 0) {
+    setTimeout(() => {
+      alert("❤️ Em đã dùng hết 5 tim sinh mạng! Hệ thống sẽ đưa em đến Kho ôn tập để sửa lại câu sai và hồi tim tiếp tục hành trình nhé.");
+      openVaultScreen();
+    }, 600);
+  }
+}
+
+function nextQuestion() {
+  queuePos++;
+  if (queuePos < stationQueue.length) {
+    loadQuestion(stationQueue[queuePos]);
+  } else {
+    // Hoàn thành trạm hiện tại -> đồng bộ dữ liệu
+    renderMap();
+    syncNow(false);
+    const totalDone = Object.keys(state.answered).length;
+    if (totalDone === QUESTIONS.length) {
+      state.isFinished = true;
+      state.endTime = new Date().toISOString();
+      saveState();
+      syncNow(false);
+      openSummaryScreen();
+    } else {
+      alert("🎊 Em đã hoàn thành lượt thử thách tại Trạm " + currentStationId + "! Hãy kiểm tra bản đồ để bước tiếp nhé.");
+      showScreen("screen-map");
+    }
+  }
+}
+
+function backToMap() {
+  renderMap();
+  showScreen("screen-map");
+}
+
+// ==================== KHO ÔN TẬP CÁ NHÂN ====================
+function openVaultScreen() {
+  if (!state) {
+    alert("Em hãy tạo hồ sơ nhân vật ở mục Bắt đầu hành trình trước nhé!");
+    return;
+  }
+  renderVault();
+  showScreen("screen-vault");
+}
+
+function returnFromVault() {
+  renderMap();
+  showScreen("screen-map");
+}
+
+function renderVault() {
+  const fSt = document.getElementById("vault-filter-station").value;
+  const fType = document.getElementById("vault-filter-type").value;
+  const fLvl = document.getElementById("vault-filter-level").value;
+
+  const list = (state.vaultIds || []).map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean).filter(q => {
+    if (fSt !== "all" && String(q.station) !== fSt) return false;
+    if (fType === "mcq" && q.type !== "mcq") return false;
+    if (fType === "essay" && q.type === "mcq") return false;
+    if (fLvl !== "all" && q.level !== fLvl) return false;
+    return true;
+  });
+
+  const wrap = document.getElementById("vault-list");
+  if (list.length === 0) {
+    wrap.innerHTML = `<div style="padding:20px; text-align:center; background:#f0fdf4; border:2px dashed #16a34a; border-radius:14px;">
+      <strong>🌟 Tuyệt vời! Không có câu hỏi nào cần ôn tập trong bộ lọc hiện tại.</strong>
+    </div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(q => `
+    <div style="border:2px solid #0f172a; border-radius:14px; padding:14px; margin-bottom:12px; background:#fffbeb;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <div>
+          <span class="badge">Trạm ${q.station}</span>
+          <span class="badge ${q.type === "mcq" ? "badge-mcq" : "badge-essay"}">${q.typeLabel}</span>
+          <span class="badge">${q.level}</span>
+        </div>
+        <button class="btn btn-success btn-sm" onclick="practiceVaultQuestion('${q.id}')">✍️ Làm lại để hồi +1 ❤️ tim</button>
+      </div>
+      <div style="font-weight:bold; margin-bottom:6px;">[${q.id}] ${q.prompt}</div>
+      <details>
+        <summary style="cursor:pointer; color:#0369a1; font-weight:bold;">👁️ Xem đáp án chuẩn &amp; hướng dẫn sửa lỗi</summary>
+        <div style="margin-top:8px; padding:10px; background:#fff; border-radius:10px; border:1px solid #cbd5e1;">
+          <div><strong>Đáp án chuẩn:</strong><br/><span style="white-space:pre-line;">${q.type === "mcq" ? q.options[q.answer] : q.modelAnswer}</span></div>
+          <div style="margin-top:4px;"><strong>Giải thích:</strong> ${q.explanation}</div>
+          <div style="margin-top:4px;"><strong>Khắc phục lỗi sai:</strong> ${q.remedy}</div>
+        </div>
+      </details>
+    </div>
+  `).join("");
+}
+
+function practiceVaultQuestion(qId) {
+  const q = QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  currentStationId = q.station;
+  stationQueue = [q];
+  queuePos = 0;
+  // Tạm cấp 1 tim nếu đang 0 tim để học sinh vào làm lại câu ôn tập
+  if (state.hearts <= 0) state.hearts = 1;
+  showScreen("screen-quiz");
+  loadQuestion(q);
+}
+
+// ==================== TRANG TỔNG KẾT HỌC SINH ====================
+function openSummaryScreen() {
+  if (!state) return;
+  if (!state.endTime) state.endTime = new Date().toISOString();
+  const st = getComputedStats();
+  const elapsedSec = Math.max(1, Math.round((new Date(state.endTime) - new Date(state.startTime)) / 1000));
+  const mins = Math.floor(elapsedSec / 60);
+  const secs = elapsedSec % 60;
+
+  const stationRows = STATIONS.map(s => {
+    const qs = QUESTIONS.filter(q => q.station === s.id);
+    const ok = qs.filter(q => state.answered[q.id] && state.answered[q.id].correct).length;
+    const pct = Math.round((ok / qs.length) * 100);
+    return { station: s, ok, total: qs.length, pct };
+  });
+
+  const goodTopics = stationRows.filter(r => r.pct >= 75).map(r => r.station.topic);
+  const weakTopics = stationRows.filter(r => r.pct < 70).map(r => r.station.topic);
+
+  let autoAdvice = "";
+  if (goodTopics.length > 0) autoAdvice += `• <strong>Em đã nắm khá tốt kiến thức về:</strong> ${goodTopics.join("; ")}.<br/>`;
+  if (weakTopics.length > 0) autoAdvice += `• <strong>Em cần luyện tập thêm nội dung:</strong> ${weakTopics.join("; ")}. Hãy vào Kho ôn tập để củng cố các câu còn sai nhé!<br/>`;
+  if (goodTopics.length === 0 && weakTopics.length === 0) autoAdvice = "• Em đang ở mức khá đồng đều giữa các chủ đề. Hãy luyện thêm các câu Tự luận vận dụng để đạt điểm tối đa!";
+
+  document.getElementById("summary-content").innerHTML = `
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:16px;">
+      <div class="kpi-card"><strong>Họ và tên:</strong> ${state.name}<br/><strong>Lớp:</strong> ${state.className}<br/><strong>Nhân vật:</strong> ${state.character}</div>
+      <div class="kpi-card"><strong>Tổng điểm:</strong> <span style="color:#0369a1; font-size:24px; font-weight:bold;">${state.score}</span><br/><strong>Tỷ lệ đúng:</strong> ${st.accuracy}% (${st.correctCount}/${st.totalAnswered} câu đã làm)</div>
+      <div class="kpi-card"><strong>Số câu đúng:</strong> ${st.correctCount} | <strong>Sai:</strong> ${st.wrongCount}<br/><strong>Thời gian:</strong> ${mins} phút ${secs} giây</div>
+      <div class="kpi-card"><strong>Vàng:</strong> ${state.gold} 🪙 | <strong>Sao:</strong> ${st.totalStars}/12 ⭐<br/><strong>Cấp độ:</strong> Lv.${st.level} (${state.xp} XP)<br/><strong>Danh hiệu:</strong> ${st.title}</div>
+    </div>
+
+    <h3>📊 Kết quả từng trạm kiến thức</h3>
+    ${stationRows.map(r => `
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>${r.station.name}</strong>
+          <span>${r.ok}/${r.total} câu đúng (${r.pct}%)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill green" style="width:${r.pct}%;"></div></div>
+      </div>
+    `).join("")}
+
+    <div class="story-box" style="margin-top:14px;">
+      <strong>💬 Nhận xét sư phạm tự động dành cho em:</strong><br/>
+      ${autoAdvice}
+    </div>
+  `;
+  showScreen("screen-summary");
+}
+
+function openReviewAllModal() {
+  const entries = QUESTIONS.map(q => {
+    const a = state.answered[q.id];
+    if (!a) return `<div style="padding:8px; border-bottom:1px solid #e2e8f0;">[${q.id}] ${q.prompt} — <em>Chưa làm</em></div>`;
+    return `
+      <div style="padding:10px; border-bottom:1px solid #cbd5e1; background:${a.correct ? "#f0fdf4" : "#fef2f2"};">
+        <strong>[${q.id}] (${q.typeLabel} - ${q.level})</strong>: ${a.correct ? "✅ Đúng" : "❌ Chưa đúng"}<br/>
+        <div>${q.prompt}</div>
+        <div style="font-size:17px;">• Em trả lời: ${a.userAnswerText}</div>
+        <div style="font-size:17px;">• Đáp án chuẩn: ${q.type === "mcq" ? q.options[q.answer] : q.modelAnswer}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("modal-detail-title").textContent = "📋 Chi tiết kết quả 60 câu hỏi của " + state.name;
+  document.getElementById("modal-detail-body").innerHTML = entries;
+  openModal("modal-detail");
+}
+
+function restartNewGame() {
+  if (confirm("Em có chắc chắn muốn bắt đầu lượt chơi mới? Tiến trình cũ sẽ được đặt lại từ đầu.")) {
+    localStorage.removeItem(STORAGE_KEY);
+    state = null;
+    goProfile();
+  }
+}
+
+// ==================== ĐỒNG BỘ DỮ LIỆU GOOGLE APPS SCRIPT ====================
+function buildPayloadRecord() {
+  const st = getComputedStats();
+  const endT = state.endTime || new Date().toISOString();
+  const elapsedSec = Math.max(1, Math.round((new Date(endT) - new Date(state.startTime)) / 1000));
+  const detailList = Object.entries(state.answered || {}).map(([qId, info]) => {
+    const q = QUESTIONS.find(x => x.id === qId);
+    return {
+      qId,
+      station: q ? q.station : 0,
+      topic: q ? q.topic : "",
+      type: q ? q.type : "mcq",
+      level: q ? q.level : "",
+      correct: info.correct,
+      userAnswerText: info.userAnswerText || "",
+      skipped: !!info.skipped,
+      timestamp: info.timestamp || ""
+    };
+  });
+  return {
+    sessionId: state.sessionId,
+    khoi: KHOI_HOC,
+    gameId: GAME_ID,
+    studentCode: state.studentCode || "",
+    name: state.name,
+    className: state.className,
+    character: state.character,
+    startTime: state.startTime,
+    endTime: endT,
+    elapsedSec: elapsedSec,
+    score: state.score,
+    totalAnswered: st.totalAnswered,
+    correctCount: st.correctCount,
+    wrongCount: st.wrongCount,
+    accuracy: st.accuracy,
+    completedStations: st.completedStations,
+    isFinished: !!state.isFinished,
+    stars: st.totalStars,
+    gold: state.gold,
+    xp: state.xp,
+    level: st.level,
+    title: st.title,
+    wrongBankIds: state.vaultIds || [],
+    details: detailList
+  };
+}
+
+function saveRecordToLocalArchive() {
+  if (!state) return;
+  try {
+    const rec = buildPayloadRecord();
+    let arr = JSON.parse(localStorage.getItem(ALL_RECORDS_KEY) || "[]");
+    const idx = arr.findIndex(x => x.sessionId === rec.sessionId);
+    if (idx >= 0) arr[idx] = rec;
+    else arr.push(rec);
+    localStorage.setItem(ALL_RECORDS_KEY, JSON.stringify(arr));
+  } catch (e) {}
+}
+
+async function syncNow(manualAlert) {
+  if (!state) return;
+  saveRecordToLocalArchive();
+  const url = getWebAppUrl();
+  const statusEl = document.getElementById("sync-status-map");
+  if (!url) {
+    if (statusEl) statusEl.textContent = "💾 Đang lưu cục bộ trên máy (Chưa cấu hình link Google Apps Script để đồng bộ trực tuyến).";
+    if (manualAlert) alert("Kết quả đã lưu trên máy. Giáo viên cần dán link Web App (/exec) để đồng bộ lên Google Sheets.");
+    return;
+  }
+  if (statusEl) statusEl.textContent = "⏳ Đang đồng bộ dữ liệu Tin 7 lên hệ thống giáo viên...";
+  try {
+    const rec = buildPayloadRecord();
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "saveResult", khoi: KHOI_HOC, data: rec })
+    });
+    const json = await res.json();
+    if (json && json.status === "ok") {
+      state.synced = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (statusEl) statusEl.textContent = "✅ Đã đồng bộ kết quả lên hệ thống giáo viên lúc " + new Date().toLocaleTimeString("vi-VN");
+      if (manualAlert) alert("✅ Đã đồng bộ kết quả thành công lên Google Sheets (Tin 7)!");
+    } else {
+      throw new Error((json && json.message) || "Phản hồi không hợp lệ");
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "⚠️ Chưa gửi được lên máy chủ (mất mạng hoặc sai link). Dữ liệu vẫn an toàn trên máy, em có thể bấm Đồng bộ lại sau.";
+    if (manualAlert) alert("⚠️ Chưa đồng bộ trực tuyến được: " + err.message);
+  }
+}
+
+// ==================== TRANG THỐNG KÊ & QUẢN LÝ GIÁO VIÊN ====================
+function openTeacherAuth() {
+  document.getElementById("inp-teacher-pin").value = "";
+  document.getElementById("auth-error").textContent = "";
+  openModal("modal-auth");
+}
+
+function verifyTeacherPin() {
+  const pin = document.getElementById("inp-teacher-pin").value.trim();
+  const cfg = getConfig();
+  if (fnv1aHash("SONTRUNG_GV_" + pin) === cfg.pinHash) {
+    closeModal("modal-auth");
+    showScreen("screen-teacher");
+    loadTeacherDashboard();
+  } else {
+    document.getElementById("auth-error").textContent = "❌ Mã PIN chưa chính xác. Vui lòng thử lại!";
+  }
+}
+
+function saveTeacherConfig() {
+  const cfg = getConfig();
+  cfg.webappUrl = document.getElementById("cfg-webapp-url").value.trim();
+  const newPin = document.getElementById("cfg-new-pin").value.trim();
+  if (newPin) {
+    if (newPin.length < 4) { alert("Mã PIN mới nên có ít nhất 4 kí tự."); return; }
+    cfg.pinHash = fnv1aHash("SONTRUNG_GV_" + newPin);
+  }
+  saveConfig(cfg);
+  closeModal("modal-teacher-config");
+  alert("✅ Đã lưu cấu hình thành công!");
+  fetchTeacherStats();
+}
+
+function openClassSizeModal() {
+  const cfg = getConfig();
+  const classes = ["7A", "7B", "7C", "7D"];
+  document.getElementById("class-size-inputs").innerHTML = classes.map(c => `
+    <div>
+      <label><strong>Sĩ số lớp ${c}:</strong></label>
+      <input id="sz-${c}" class="input-field" type="number" min="1" max="80" value="${cfg.classSizes[c] || 35}" />
+    </div>
+  `).join("");
+  openModal("modal-class-size");
+}
+
+function saveClassSizes() {
+  const cfg = getConfig();
+  ["7A", "7B", "7C", "7D"].forEach(c => {
+    const v = parseInt(document.getElementById("sz-" + c).value, 10);
+    if (v > 0) cfg.classSizes[c] = v;
+  });
+  saveConfig(cfg);
+  closeModal("modal-class-size");
+  renderTeacherDashboard();
+}
+
+async function loadTeacherDashboard() {
+  const cfg = getConfig();
+  document.getElementById("cfg-webapp-url").value = cfg.webappUrl || DEFAULT_WEBAPP_URL;
+  // Nạp dữ liệu cục bộ trước, sau đó gọi Google Sheets nếu có URL
+  try {
+    teacherRecords = JSON.parse(localStorage.getItem(ALL_RECORDS_KEY) || "[]");
+  } catch (e) { teacherRecords = []; }
+  renderTeacherDashboard();
+  if (getWebAppUrl()) {
+    await fetchTeacherStats();
+  } else {
+    document.getElementById("teacher-sync-msg").textContent = "ℹ️ Đang hiển thị dữ liệu lưu trên trình duyệt này. Bấm 'Cấu hình Link & PIN' để dán link Web App Google Sheets tổng hợp toàn trường.";
+  }
+}
+
+async function fetchTeacherStats() {
+  const url = getWebAppUrl();
+  const msgEl = document.getElementById("teacher-sync-msg");
+  if (!url) {
+    msgEl.textContent = "⚠️ Chưa cấu hình đường dẫn Web App Google Apps Script.";
+    return;
+  }
+  msgEl.textContent = "⏳ Đang tải dữ liệu thống kê Tin học 7 từ Google Sheets...";
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(`${url}${sep}action=getStats&khoi=${KHOI_HOC}`);
+    const json = await res.json();
+    if (json && json.status === "ok" && Array.isArray(json.records)) {
+      // Gộp dữ liệu từ Google Sheets với dữ liệu cục bộ (ưu tiên bản mới hơn theo sessionId)
+      const map = new Map();
+      teacherRecords.forEach(r => map.set(r.sessionId, r));
+      json.records.forEach(r => map.set(r.sessionId, r));
+      teacherRecords = Array.from(map.values());
+      msgEl.textContent = `✅ Đã đồng bộ ${json.records.length} lượt làm bài Tin học 7 từ Google Sheets lúc ${new Date().toLocaleTimeString("vi-VN")}.`;
+      renderTeacherDashboard();
+    } else {
+      throw new Error((json && json.message) || "Không đọc được dữ liệu");
+    }
+  } catch (err) {
+    msgEl.textContent = "⚠️ Lỗi khi tải dữ liệu từ Google Sheets: " + err.message;
+  }
+}
+
+function renderTeacherDashboard() {
+  const recs = teacherRecords || [];
+  const totalStudents = recs.length;
+  const totalQuestionsDone = recs.reduce((s, r) => s + (r.totalAnswered || 0), 0);
+  const finishedCount = recs.filter(r => r.isFinished).length;
+  const classesSet = new Set(recs.map(r => r.className).filter(Boolean));
+  const totalCorrect = recs.reduce((s, r) => s + (r.correctCount || 0), 0);
+  const totalWrong = recs.reduce((s, r) => s + (r.wrongCount || 0), 0);
+  const avgAcc = totalQuestionsDone > 0 ? Math.round((totalCorrect / totalQuestionsDone) * 100) : 0;
+  const avgScore = totalStudents > 0 ? Math.round(recs.reduce((s, r) => s + (r.score || 0), 0) / totalStudents) : 0;
+  const highAchievers = recs.filter(r => (r.accuracy || 0) >= 80 && (r.totalAnswered || 0) >= 10).length;
+
+  document.getElementById("teacher-kpis").innerHTML = `
+    <div class="kpi-card"><div>Tổng số lượt/HS tham gia</div><div class="kpi-val">${totalStudents}</div></div>
+    <div class="kpi-card"><div>Tổng câu hỏi đã thực hiện</div><div class="kpi-val">${totalQuestionsDone}</div></div>
+    <div class="kpi-card"><div>HS hoàn thành hành trình</div><div class="kpi-val">${finishedCount}</div></div>
+    <div class="kpi-card"><div>Số lớp tham gia</div><div class="kpi-val">${classesSet.size}</div></div>
+    <div class="kpi-card"><div>Tổng câu trả lời đúng</div><div class="kpi-val" style="color:#16a34a;">${totalCorrect}</div></div>
+    <div class="kpi-card"><div>Tổng câu trả lời sai</div><div class="kpi-val" style="color:#dc2626;">${totalWrong}</div></div>
+    <div class="kpi-card"><div>Tỷ lệ đúng trung bình</div><div class="kpi-val">${avgAcc}%</div></div>
+    <div class="kpi-card"><div>Điểm TB / Đạt thành tích cao</div><div class="kpi-val">${avgScore} / ${highAchievers}</div></div>
+  `;
+
+  // Thống kê theo lớp
+  const cfg = getConfig();
+  const allClassNames = Array.from(new Set([...Object.keys(cfg.classSizes || {}), ...classesSet])).sort();
+  if (recs.length === 0) {
+    document.getElementById("teacher-class-stats").innerHTML = `<p style="color:#64748b;"><em>Chưa có dữ liệu học sinh tham gia. Khi học sinh làm bài, số liệu từng lớp sẽ tự động hiển thị tại đây.</em></p>`;
+  } else {
+    document.getElementById("teacher-class-stats").innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lớp</th><th>Tham gia / Sĩ số</th><th>Hoàn thành</th><th>Chưa xong</th>
+              <th>Câu đã làm</th><th>Đúng / Sai</th><th>Tỷ lệ đúng TB</th><th>Tiến độ tham gia</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allClassNames.map(c => {
+              const sub = recs.filter(r => r.className === c);
+              const sz = cfg.classSizes[c] || 0;
+              const fin = sub.filter(r => r.isFinished).length;
+              const qDone = sub.reduce((s, r) => s + (r.totalAnswered || 0), 0);
+              const qOk = sub.reduce((s, r) => s + (r.correctCount || 0), 0);
+              const qErr = sub.reduce((s, r) => s + (r.wrongCount || 0), 0);
+              const acc = qDone > 0 ? Math.round((qOk / qDone) * 100) : 0;
+              const partPct = sz > 0 ? Math.min(100, Math.round((sub.length / sz) * 100)) : (sub.length > 0 ? 100 : 0);
+              return `
+                <tr>
+                  <td><strong>${c}</strong></td>
+                  <td>${sub.length}${sz > 0 ? " / " + sz : ""}</td>
+                  <td>${fin}</td>
+                  <td>${sub.length - fin}</td>
+                  <td>${qDone}</td>
+                  <td>${qOk} / ${qErr}</td>
+                  <td><strong>${acc}%</strong></td>
+                  <td style="min-width:130px;"><div class="bar-track"><div class="bar-fill green" style="width:${partPct}%;"></div></div></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  renderTeacherTab(currentTeacherTab);
+}
+
+function switchTeacherTab(tabId, btn) {
+  currentTeacherTab = tabId;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderTeacherTab(tabId);
+}
+
+function computeTopicStats(recs) {
+  const stats = {};
+  STATIONS.forEach(s => {
+    stats[s.topic] = { topic: s.topic, total: 0, wrong: 0, byClass: {}, commonQ: {} };
+  });
+  recs.forEach(r => {
+    (r.details || []).forEach(d => {
+      const q = QUESTIONS.find(x => x.id === d.qId);
+      const topic = q ? q.topic : d.topic;
+      if (!topic || !stats[topic]) return;
+      stats[topic].total++;
+      if (!d.correct) {
+        stats[topic].wrong++;
+        stats[topic].byClass[r.className] = (stats[topic].byClass[r.className] || 0) + 1;
+        stats[topic].commonQ[d.qId] = (stats[topic].commonQ[d.qId] || 0) + 1;
+      }
+    });
+  });
+  return Object.values(stats).map(st => {
+    const wrongRate = st.total > 0 ? Math.round((st.wrong / st.total) * 100) : 0;
+    const topClass = Object.entries(st.byClass).sort((a, b) => b[1] - a[1])[0];
+    const topQId = Object.entries(st.commonQ).sort((a, b) => b[1] - a[1])[0];
+    const topQ = topQId ? QUESTIONS.find(x => x.id === topQId[0]) : null;
+    return {
+      ...st,
+      wrongRate,
+      rightRate: st.total > 0 ? (100 - wrongRate) : 0,
+      topClassText: topClass ? `${topClass[0]} (${topClass[1]} lỗi)` : "Chưa có",
+      commonMistakeText: topQ ? `[${topQ.id}] ${topQ.commonMistake}` : "Chưa ghi nhận lỗi sai",
+      remedyText: topQ ? topQ.remedy : "Tiếp tục duy trì luyện tập."
+    };
+  }).sort((a, b) => b.wrongRate - a.wrongRate);
+}
+
+function renderTeacherTab(tabId) {
+  const wrap = document.getElementById("teacher-tab-content");
+  const recs = teacherRecords || [];
+  if (recs.length === 0) {
+    wrap.innerHTML = `<div class="sticker-card" style="text-align:center; color:#64748b;"><em>Chưa có dữ liệu thống kê thực tế để hiển thị trong mục này.</em></div>`;
+    return;
+  }
+
+  if (tabId === 1) {
+    const tStats = computeTopicStats(recs);
+    wrap.innerHTML = `
+      <h3>Tab 1: Dạng bài / Chủ đề sai nhiều nhất và cần hỗ trợ</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Chủ đề kiến thức</th><th>Tổng lượt</th><th>Lượt sai</th><th>Tỷ lệ sai</th><th>Lớp sai nhiều</th><th>Lỗi sai phổ biến</th><th>Gợi ý hỗ trợ của GV</th></tr>
+          </thead>
+          <tbody>
+            ${tStats.map(t => `
+              <tr>
+                <td><strong>${t.topic}</strong></td>
+                <td>${t.total}</td>
+                <td>${t.wrong}</td>
+                <td><strong style="color:#dc2626;">${t.wrongRate}%</strong></td>
+                <td>${t.topClassText}</td>
+                <td>${t.commonMistakeText}</td>
+                <td>${t.remedyText}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tabId === 2) {
+    const ranked = [...recs].sort((a, b) => {
+      if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+      if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
+      return (a.elapsedSec || 99999) - (b.elapsedSec || 99999);
+    });
+    wrap.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0;">Tab 2: Bảng xếp hạng học sinh</h3>
+        <button class="btn btn-success btn-sm" onclick="exportCSV('ranking')">📥 Xuất CSV Bảng xếp hạng</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Hạng</th><th>Họ và tên</th><th>Lớp</th><th>Nhân vật</th><th>Điểm</th><th>Đúng / Sai</th><th>Tỷ lệ đúng</th><th>Sao</th><th>XP</th><th>Thời gian</th><th>Danh hiệu</th></tr>
+          </thead>
+          <tbody>
+            ${ranked.map((r, i) => `
+              <tr>
+                <td><strong>#${i + 1}</strong></td>
+                <td>${r.name}</td>
+                <td>${r.className}</td>
+                <td>${r.character}</td>
+                <td><strong>${r.score}</strong></td>
+                <td>${r.correctCount} / ${r.wrongCount}</td>
+                <td>${r.accuracy}%</td>
+                <td>${r.stars} ⭐</td>
+                <td>Lv.${r.level} (${r.xp})</td>
+                <td>${Math.floor((r.elapsedSec||0)/60)}p ${(r.elapsedSec||0)%60}s</td>
+                <td>${r.title}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tabId === 3) {
+    wrap.innerHTML = `
+      <h3>Tab 3: Dạng kiến thức yếu nhất từng em (Bấm vào tên học sinh để xem chi tiết từng câu)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Họ và tên</th><th>Lớp</th><th>Chủ đề yếu nhất</th><th>Số câu sai</th><th>Tỷ lệ sai</th><th>Nội dung cần củng cố</th><th>Chi tiết</th></tr>
+          </thead>
+          <tbody>
+            ${recs.map((r, idx) => {
+              const byTopic = {};
+              (r.details || []).forEach(d => {
+                const q = QUESTIONS.find(x => x.id === d.qId);
+                const tp = q ? q.topic : d.topic;
+                if (!byTopic[tp]) byTopic[tp] = { total: 0, wrong: 0 };
+                byTopic[tp].total++;
+                if (!d.correct) byTopic[tp].wrong++;
+              });
+              const weakest = Object.entries(byTopic).map(([tp, v]) => ({
+                tp, wrong: v.wrong, rate: v.total > 0 ? Math.round((v.wrong / v.total) * 100) : 0
+              })).sort((a, b) => b.rate - a.rate)[0];
+              return `
+                <tr>
+                  <td><strong>${r.name}</strong></td>
+                  <td>${r.className}</td>
+                  <td>${weakest && weakest.wrong > 0 ? weakest.tp : "Không có chủ đề yếu"}</td>
+                  <td>${r.wrongCount}</td>
+                  <td>${weakest ? weakest.rate + "%" : "0%"}</td>
+                  <td>${(r.wrongBankIds || []).join(", ") || "Đã nắm vững"}</td>
+                  <td><button class="btn btn-primary btn-sm" onclick="inspectStudent(${idx})">🔍 Xem bài làm</button></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tabId === 4) {
+    const tStats = computeTopicStats(recs);
+    wrap.innerHTML = `
+      <h3>Tab 4: Biểu đồ tỷ lệ sai và đúng theo các chủ đề kiến thức</h3>
+      <div style="margin-bottom:10px; font-size:16px;">
+        <span style="display:inline-block;width:14px;height:14px;background:#ef4444;border:1px solid #000;"></span> Tỷ lệ sai (%) &nbsp;&nbsp;
+        <span style="display:inline-block;width:14px;height:14px;background:#22c55e;border:1px solid #000;"></span> Tỷ lệ đúng (%)
+      </div>
+      ${tStats.map(t => `
+        <div style="margin-bottom:14px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid #cbd5e1;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>${t.topic}</strong>
+            <span>Sai: <strong style="color:#dc2626;">${t.wrongRate}%</strong> (${t.wrong}/${t.total} lượt) | Đúng: <strong style="color:#16a34a;">${t.rightRate}%</strong></span>
+          </div>
+          <div class="bar-track" style="height:22px; display:flex;">
+            <div style="width:${t.wrongRate}%; background:#ef4444; height:100%;"></div>
+            <div style="width:${t.rightRate}%; background:#22c55e; height:100%;"></div>
+          </div>
+        </div>
+      `).join("")}
+    `;
+  } else if (tabId === 5) {
+    const qStats = QUESTIONS.map(q => {
+      let total = 0, ok = 0, err = 0, skip = 0;
+      recs.forEach(r => {
+        const d = (r.details || []).find(x => x.qId === q.id);
+        if (d) {
+          total++;
+          if (d.correct) ok++;
+          else err++;
+          if (d.skipped) skip++;
+        }
+      });
+      const errRate = total > 0 ? Math.round((err / total) * 100) : 0;
+      return { q, total, ok, err, skip, errRate };
+    }).sort((a, b) => b.errRate - a.errRate || b.err - a.err);
+
+    wrap.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h3 style="margin:0;">Tab 5: Thống kê 60 câu hỏi và phân tích lỗi sai</h3>
+        <button class="btn btn-success btn-sm" onclick="exportCSV('questions')">📥 Xuất CSV Thống kê câu hỏi</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mã</th><th>Nội dung câu hỏi</th><th>Dạng &amp; Mức độ</th><th>Lượt làm</th><th>Đúng</th><th>Sai</th><th>Tỷ lệ sai</th><th>Đánh giá sư phạm</th></tr>
+          </thead>
+          <tbody>
+            ${qStats.map(item => `
+              <tr>
+                <td><strong>${item.q.id}</strong></td>
+                <td>${item.q.prompt}</td>
+                <td>${item.q.typeLabel}<br/><em>(${item.q.level})</em></td>
+                <td>${item.total}</td>
+                <td>${item.ok}</td>
+                <td>${item.err}</td>
+                <td><strong style="color:${item.errRate >= 50 ? "#dc2626" : "#0f172a"};">${item.errRate}%</strong></td>
+                <td>${item.total === 0 ? "Chưa có lượt làm" : (item.errRate >= 60 ? "⚠️ Sai nhiều – Cần giảng lại kĩ" : (item.errRate >= 30 ? "Cần lưu ý củng cố" : "Học sinh nắm tốt"))}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tabId === 6) {
+    wrap.innerHTML = `
+      <h3>Tab 6: Tổng hợp và xuất báo cáo (CSV tương thích Excel &amp; In PDF)</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <button class="btn btn-success btn-sm" onclick="exportCSV('students')">📥 Xuất Danh sách kết quả học sinh (.CSV)</button>
+        <button class="btn btn-primary btn-sm" onclick="exportCSV('ranking')">📥 Xuất Bảng xếp hạng (.CSV)</button>
+        <button class="btn btn-warning btn-sm" onclick="exportCSV('questions')">📥 Xuất Thống kê câu hỏi (.CSV)</button>
+        <button class="btn btn-purple btn-sm" onclick="exportCSV('topics')">📥 Xuất Thống kê lỗi sai theo chủ đề (.CSV)</button>
+        <button class="btn btn-light btn-sm" onclick="window.print()">🖨️ In báo cáo tổng hợp</button>
+      </div>
+      <p style="font-size:17px; color:#475569;">Các tệp CSV được mã hóa chuẩn UTF-8 BOM để mở trực tiếp trên Microsoft Excel không bị lỗi phông tiếng Việt, kèm đầy đủ thông tin Trường TH&amp;THCS Sơn Trung và Giáo viên Võ Thị Thanh.</p>
+    `;
+  }
+}
+
+function inspectStudent(idx) {
+  const r = teacherRecords[idx];
+  if (!r) return;
+  const rows = (r.details || []).map(d => {
+    const q = QUESTIONS.find(x => x.id === d.qId);
+    return `
+      <div style="padding:8px; border-bottom:1px solid #cbd5e1; background:${d.correct ? "#f0fdf4" : "#fef2f2"};">
+        <strong>[${d.qId}] ${q ? q.prompt : ""}</strong><br/>
+        • Kết quả: ${d.correct ? "✅ Đúng" : "❌ Sai"} | HS chọn/nhập: ${d.userAnswerText}<br/>
+        • Đáp án chuẩn: ${q ? (q.type === "mcq" ? q.options[q.answer] : q.modelAnswer) : ""}
+      </div>
+    `;
+  }).join("") || "<p>Chưa có chi tiết từng câu.</p>";
+  document.getElementById("modal-detail-title").textContent = `🔍 Chi tiết bài làm: ${r.name} (Lớp ${r.className})`;
+  document.getElementById("modal-detail-body").innerHTML = rows;
+  openModal("modal-detail");
+}
+
+function exportCSV(mode) {
+  const recs = teacherRecords || [];
+  let lines = [
+    `"TRƯỜNG TH&THCS SƠN TRUNG - BÁO CÁO THỐNG KÊ TRÒ CHƠI TIN HỌC 7 (ÔN TẬP CUỐI HKI)"`,
+    `"Giáo viên phụ trách: Võ Thị Thanh | Thời gian xuất: ${new Date().toLocaleString("vi-VN")}"`,
+    ""
+  ];
+  if (mode === "students" || mode === "ranking") {
+    lines.push(`"STT","Mã HS","Họ và tên","Lớp","Nhân vật","Điểm số","Số câu đã làm","Số câu đúng","Số câu sai","Tỷ lệ đúng (%)","Sao","Cấp độ XP","Danh hiệu","Mã câu cần ôn tập"`);
+    recs.forEach((r, i) => {
+      lines.push([
+        i + 1, r.studentCode || "", r.name, r.className, r.character, r.score,
+        r.totalAnswered, r.correctCount, r.wrongCount, r.accuracy, r.stars, r.level, r.title,
+        (r.wrongBankIds || []).join("; ")
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+  } else if (mode === "questions") {
+    lines.push(`"Mã câu","Chủ đề","Dạng câu hỏi","Mức độ","Nội dung câu hỏi","Tổng lượt làm","Số lượt đúng","Số lượt sai","Tỷ lệ sai (%)"`);
+    QUESTIONS.forEach(q => {
+      let total = 0, ok = 0, err = 0;
+      recs.forEach(r => {
+        const d = (r.details || []).find(x => x.qId === q.id);
+        if (d) { total++; if (d.correct) ok++; else err++; }
+      });
+      const rate = total > 0 ? Math.round((err / total) * 100) : 0;
+      lines.push([q.id, q.topic, q.typeLabel, q.level, q.prompt, total, ok, err, rate].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+  } else if (mode === "topics") {
+    lines.push(`"Chủ đề","Tổng lượt","Lượt sai","Tỷ lệ sai (%)","Lỗi sai phổ biến","Gợi ý hỗ trợ"`);
+    computeTopicStats(recs).forEach(t => {
+      lines.push([t.topic, t.total, t.wrong, t.wrongRate, t.commonMistakeText, t.remedyText].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+  }
+
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `BaoCao_TinHoc7_SonTrung_${mode}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+// ==================== KHỞI TẠO HỆ THỐNG ====================
+(function init() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      state = JSON.parse(saved);
+      if (state && state.name) {
+        document.getElementById("btn-continue-home").style.display = "inline-flex";
+        document.getElementById("home-vault-count").textContent = (state.vaultIds || []).length;
+      }
+    }
+  } catch (e) {}
+  const url = getWebAppUrl();
+  const homeSync = document.getElementById("sync-banner-home");
+  if (homeSync) {
+    homeSync.textContent = url
+      ? "☁️ Hệ thống đã kết nối đồng bộ trực tuyến với Google Sheets (Khối Tin 7)."
+      : "💾 Chế độ lưu trữ ngoại tuyến sẵn sàng (Có thể gắn link Google Apps Script trong mục Thống kê giáo viên).";
+  }
+})();
+</script>
+</body>
+</html>
